@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ПЗ 3 · Использование информационных ресурсов для хранения информации · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-1.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-flask-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-1.html">Раздел 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 1.1</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>ПЗ 3</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#c98a3a">
+                    <i class="ri-flask-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Использование информационных ресурсов для хранения информации</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 1.1</span>
+                        <span>Практическое занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.01, ОК.02 · ДПК.3.1 · ПР.01–07</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#goal">Цель занятия</a>
+                        <a href="#theory">Теоретический блок</a>
+                        <a href="#practice">Практическая работа</a>
+                        <a href="#case1">Кейс №1: Выбор ресурса</a>
+                        <a href="#case2">Кейс №2: Структура папок</a>
+                        <a href="#case3">Кейс №3: Сравнение облаков</a>
+                        <a href="#discuss">Вопросы для обсуждения</a>
+                        <a href="#hw">Домашнее задание</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="goal">
+                        <h2>Цель занятия</h2>
+                        <p><strong>Сформировать навыки выбора и использования информационных ресурсов для хранения профессиональной информации с учетом требований к безопасности, доступности, объему данных и нормативным требованиям пожарной безопасности.</strong></p>
+                        <div class="info-box">
+                            <h6>Формируемые компетенции:</h6>
+                            <ul>
+                                <li><b>ОК.01</b> — выбирать способы решения задач профессиональной деятельности;</li>
+                                <li><b>ОК.02</b> — использовать современные средства поиска, анализа и интерпретации информации;</li>
+                                <li><b>ПР.01</b> — владеть понятиями «информационный ресурс», «база данных», «файловая система».</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="theory">
+                        <h2>Теоретический блок</h2>
+
+                        <h3>1. Понятие информационного ресурса для хранения</h3>
+                        <p><strong>Информационный ресурс для хранения</strong> — это совокупность технических средств, программного обеспечения и организационных мер, предназначенных для сохранения, структурирования и обеспечения доступа к информации в течение заданного времени.</p>
+
+                        <h3>2. Классификация ресурсов хранения</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Тип ресурса</th>
+                                        <th>Характеристика</th>
+                                        <th>Примеры</th>
+                                        <th>Применение в ПС</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Локальные</strong></td>
+                                        <td>Хранение на одном устройстве или в локальной сети</td>
+                                        <td>Жесткий диск ПК, NAS, USB-флешка</td>
+                                        <td>АРМ инспектора ГПН, личные документы</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Сетевые</strong></td>
+                                        <td>Хранение на серверах организации с доступом по сети</td>
+                                        <td>Файловый сервер, корпоративное облако МЧС</td>
+                                        <td>Обмен документами между подразделениями</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Облачные</strong></td>
+                                        <td>Хранение на удаленных серверах провайдера</td>
+                                        <td>Яндекс.Диск, Облако Mail.ru, Google Drive</td>
+                                        <td>Резервное копирование, удаленный доступ</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Базы данных</strong></td>
+                                        <td>Структурированное хранение с возможностью запросов</td>
+                                        <td>MS Access, MySQL, АИС «Электронный инспектор»</td>
+                                        <td>Реестр объектов защиты, статистика пожаров</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>3. Требования к хранению профессиональной информации</h3>
+                        <p>При выборе ресурса специалист должен учитывать:</p>
+                        <ul>
+                            <li><strong>Конфиденциальность:</strong> защита персональных данных (ФЗ-152) и служебной тайны;</li>
+                            <li><strong>Доступность:</strong> критические данные должны быть доступны круглосуточно;</li>
+                            <li><strong>Целостность:</strong> защита от несанкционированного изменения;</li>
+                            <li><strong>Резервное копирование:</strong> наличие нескольких копий в разных местах;</li>
+                            <li><strong>Сроки хранения:</strong> соответствие номенклатуре дел.</li>
+                        </ul>
+
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>Хранение служебной документации, содержащей персональные данные граждан, в публичных зарубежных облачных сервисах (Google Drive, Dropbox) запрещено требованиями законодательства РФ о защите персональных данных.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практическая работа</h2>
+                        <p>Выполните три кейса в тетради или файле .docx.</p>
+                    </section>
+
+                    <section class="lsec" id="case1">
+                        <h3>Кейс №1: Выбор ресурса хранения</h3>
+                        <p>Определите оптимальный тип ресурса хранения для каждой ситуации и обоснуйте выбор.</p>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Ситуация</th>
+                                        <th>Тип ресурса</th>
+                                        <th>Обоснование</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Инспектор ГПН хранит базу данных проверенных объектов за 5 лет</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Диспетчер ПСГ должен иметь доступ к картам выезда с любого устройства в части и дома</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Начальник караула ведет личный журнал учета ПТВ</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Аналитик МЧС обрабатывает статистику пожаров за 10 лет (100 ГБ данных)</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>РТП на месте ЧС должен быстро получить план здания из базы</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="case2">
+                        <h3>Кейс №2: Создание структуры папок</h3>
+                        <p>Разработайте логичную структуру папок для инспектора ГПН, ведущего следующие виды деятельности:</p>
+                        <ul>
+                            <li>Плановые и внеплановые проверки объектов;</li>
+                            <li>Ведение реестра объектов защиты;</li>
+                            <li>Работа с обращениями граждан;</li>
+                            <li>Подготовка отчетов и статистики;</li>
+                            <li>Изучение нормативных актов.</li>
+                        </ul>
+                        <p>Нарисуйте схему структуры папок (в виде дерева) в тетради или файле. Укажите, какие файлы будут храниться в каждой папке.</p>
+                    </section>
+
+                    <section class="lsec" id="case3">
+                        <h3>Кейс №3: Сравнение облачных сервисов</h3>
+                        <p>Заполните таблицу сравнения трех популярных облачных сервисов по критериям, важным для профессионального использования.</p>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Критерий</th>
+                                        <th>Яндекс.Диск</th>
+                                        <th>Облако Mail.ru</th>
+                                        <th>Google Drive</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Бесплатный объем</td><td></td><td></td><td></td></tr>
+                                    <tr><td>Стоимость платного тарифа</td><td></td><td></td><td></td></tr>
+                                    <tr><td>Шифрование данных</td><td></td><td></td><td></td></tr>
+                                    <tr><td>Совместная работа с документами</td><td></td><td></td><td></td></tr>
+                                    <tr><td>Доступ с мобильных устройств</td><td></td><td></td><td></td></tr>
+                                    <tr><td>Соответствие требованиям ФЗ-152</td><td></td><td></td><td></td></tr>
+                                    <tr><td><strong>Итоговая оценка для ПС</strong></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="discuss">
+                        <h2>Вопросы для обсуждения</h2>
+                        <ol>
+                            <li>Почему для хранения персональных данных граждан нельзя использовать публичные облачные сервисы без шифрования?</li>
+                            <li>Какие данные в пожарной охране должны храниться обязательно в нескольких копиях?</li>
+                            <li>Почему структура папок важна для быстрого поиска информации в экстренной ситуации?</li>
+                            <li>Какие риски возникают при хранении профессиональной информации только на одном устройстве?</li>
+                        </ol>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <div class="warn-box">
+                            <h6>Задание:</h6>
+                            <p>Создайте на своем компьютере (или в разрешенном облачном сервисе) структуру папок для студента специальности «Пожарная безопасность». Структура должна включать:</p>
+                            <ul>
+                                <li>Папки для учебных материалов по каждому семестру;</li>
+                                <li>Папку для нормативных документов (ФЗ, СП, ГОСТ);</li>
+                                <li>Папку для практических работ;</li>
+                                <li>Папку для курсовых/дипломных проектов;</li>
+                                <li>Архив за прошлые годы.</li>
+                            </ul>
+                            <p>Сделайте скриншот структуры и подготовьте краткое описание (3–4 предложения), почему вы выбрали именно такую организацию.</p>
+                        </div>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-02.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ 2. Использование ИР для поиска информации</span>
+                </a>
+                <a href="pz-04.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ 4. Анализ аппаратного обеспечения</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол">
+                <i class="ri-fire-fill"></i>
+            </a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол">
+                <i class="ri-home-5-line"></i>
+            </a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий">
+                <i class="ri-book-2-line"></i>
+            </a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе">
+                <i class="ri-information-line"></i>
+            </a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель">
+                <i class="ri-user-star-line"></i>
+            </a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему">
+                <i class="ri-moon-line"></i>
+            </button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>

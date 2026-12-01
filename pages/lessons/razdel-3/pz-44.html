@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ПЗ 44 · Диагностика локальной сети средствами операционной системы · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-3.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-flask-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-3.html">Раздел 3</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 3.1</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>ПЗ 44</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#8a9a5b">
+                    <i class="ri-flask-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Диагностика локальной сети средствами операционной системы</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 3.1</span>
+                        <span>Практическое занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.01, ОК.02 · ДПК.3.1 · ПР.03</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#goal">Цель занятия</a>
+                        <a href="#concept">Задачи диагностики</a>
+                        <a href="#tools">Утилиты диагностики</a>
+                        <a href="#ipconfig">ipconfig</a>
+                        <a href="#ping">ping</a>
+                        <a href="#tracert">tracert</a>
+                        <a href="#netstat">netstat</a>
+                        <a href="#practice">Практическая работа</a>
+                        <a href="#task">Задание</a>
+                        <a href="#hw">Домашнее задание</a>
+                        <a href="#questions">Вопросы для самопроверки</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="goal">
+                        <h2>Цель занятия</h2>
+                        <p><strong>Цель:</strong> освоить базовые утилиты командной строки для проверки конфигурации TCP/IP, тестирования связи и определения маршрута пакетов, научиться применять их для поиска неисправностей в локальной сети подразделения.</p>
+                        <div class="info-box">
+                            <h6>Формируемые компетенции:</h6>
+                            <ul>
+                                <li><b>ОК.01</b> — выбирать способы решения профессиональных задач;</li>
+                                <li><b>ОК.02</b> — использовать современные средства поиска и анализа информации;</li>
+                                <li><b>ДПК.3.1</b> — работать с программным обеспечением и оборудованием, применяемым в ПС;</li>
+                                <li><b>ПР.03</b> — понимать принципы работы компьютерных сетей.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="concept">
+                        <h2>Задачи диагностики локальной сети</h2>
+                        <p>Диагностика сети — это последовательность действий, позволяющая определить, на каком уровне возникла проблема: настройки IP, физическое подключение, маршрутизация или доступность удалённого узла.</p>
+                        <p>Типичные ситуации, требующие диагностики в подразделении:</p>
+                        <ul>
+                            <li>АРМ не открывает ведомственную информационную систему;</li>
+                            <li>диспетчер не может передать файл на сервер;</li>
+                            <li>после замены коммутатора пропала связь с частью рабочих мест;</li>
+                            <li>необходимо проверить, доступен ли внешний ресурс (например, сайт МЧС).</li>
+                        </ul>
+                        <div class="info-box">
+                            <h6>Принцип</h6>
+                            <p>Диагностику всегда начинают с локального компьютера: проверяют IP-адрес, маску, шлюз, затем — доступность шлюза, потом — удалённого узла. Такой порядок позволяет быстро сузить область поиска неисправности.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="tools">
+                        <h2>Утилиты диагностики</h2>
+                        <p>В Windows и Linux основные диагностические команды схожи. Для учебных задач используется командная строка Windows (cmd) или PowerShell.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Утилита</th>
+                                        <th>Назначение</th>
+                                        <th>Пример команды</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>ipconfig</code></td><td>Просмотр IP-адреса, маски, шлюза, DNS</td><td><code>ipconfig /all</code></td></tr>
+                                    <tr><td><code>ping</code></td><td>Проверка доступности узла</td><td><code>ping 8.8.8.8</code></td></tr>
+                                    <tr><td><code>tracert</code></td><td>Определение маршрута до узла</td><td><code>tracert mchs.gov.ru</code></td></tr>
+                                    <tr><td><code>netstat</code></td><td>Просмотр активных соединений и портов</td><td><code>netstat -an</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="ipconfig">
+                        <h2>ipconfig: проверка конфигурации TCP/IP</h2>
+                        <p>Команда <code>ipconfig</code> выводит сведения о сетевых адаптерах. Ключ <code>/all</code> показывает полную конфигурацию: IP-адрес, маску подсети, основной шлюз, DNS-серверы, MAC-адрес.</p>
+                        <p>Что проверять:</p>
+                        <ul>
+                            <li>IP-адрес входит в диапазон локальной сети (например, 192.168.1.x);</li>
+                            <li>маска подсети соответствует проекту сети;</li>
+                            <li>основной шлюз указан и доступен;</li>
+                            <li>DNS-серверы настроены.</li>
+                        </ul>
+                        <div class="info-box">
+                            <h6>Пример вывода</h6>
+                            <p><code>IPv4-адрес . . . . . . . . . . . . : 192.168.1.45</code><br>
+                            <code>Маска подсети . . . . . . . . . . : 255.255.255.0</code><br>
+                            <code>Основной шлюз . . . . . . . . . . : 192.168.1.1</code></p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="ping">
+                        <h2>ping: проверка доступности узла</h2>
+                        <p>Команда <code>ping</code> отправляет ICMP-эхо-запросы указанному узлу и показывает время отклика. Если ответа нет, узел недоступен или блокирует ICMP.</p>
+                        <p>Порядок проверки:</p>
+                        <ol>
+                            <li><code>ping 127.0.0.1</code> — проверка стека TCP/IP на самом компьютере;</li>
+                            <li><code>ping <свой IP></code> — проверка сетевого адаптера;</li>
+                            <li><code>ping <шлюз></code> — проверка связи с локальной сетью;</li>
+                            <li><code>ping <внешний адрес></code> — проверка выхода во внешнюю сеть.</li>
+                        </ol>
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>Отсутствие ответа на <code>ping</code> не всегда означает, что узел не работает: некоторые серверы и межсетевые экраны блокируют ICMP-запросы. Всегда проверяйте несколько адресов и используйте другие утилиты.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="tracert">
+                        <h2>tracert: определение маршрута</h2>
+                        <p>Команда <code>tracert</code> (traceroute) показывает последовательность маршрутизаторов, через которые проходит пакет до указанного узла. Это помогает понять, на каком участке сети возникает задержка или обрыв.</p>
+                        <p>Например, если <code>tracert mchs.gov.ru</code> показывает, что пакеты доходят до шлюза провайдера, но дальше не идут, проблема на стороне провайдера или внешнего канала, а не в локальной сети.</p>
+                        <div class="info-box">
+                            <h6>Время отклика</h6>
+                            <p>Каждая строка вывода содержит время отклика в миллисекундах. Резкое увеличение времени на одном из узлов указывает на перегрузку канала или проблемы с оборудованием.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="netstat">
+                        <h2>netstat: активные соединения</h2>
+                        <p>Команда <code>netstat</code> показывает текущие сетевые соединения, прослушиваемые порты и статистику. Ключ <code>-an</code> выводит все соединения и порты в числовом виде.</p>
+                        <p>С помощью <code>netstat</code> можно проверить, установлено ли соединение с сервером информационной системы, не занят ли нужный порт, нет ли подозрительной активности.</p>
+                        <div class="info-box">
+                            <h6>Пример применения</h6>
+                            <p>Если АРМ не подключается к АИС «Электронный инспектор», <code>netstat -an</code> покажет, установлено ли TCP-соединение с IP-адресом сервера и портом 443. Отсутствие соединения при доступном <code>ping</code> указывает на проблему с портом или службой.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практическая работа</h2>
+                        <p><strong>Цель работы:</strong> научиться применять утилиты диагностики для проверки конфигурации и поиска неисправностей в локальной сети.</p>
+                        <p><strong>Что нужно сделать.</strong> Выполните последовательность команд на своём рабочем компьютере (или на учебном стенде) и заполните таблицу результатов.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Действие</th>
+                                        <th>Команда</th>
+                                        <th>Результат (кратко)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td>Просмотреть полную конфигурацию TCP/IP</td><td><code>ipconfig /all</code></td><td></td></tr>
+                                    <tr><td>2</td><td>Проверить петлевой интерфейс</td><td><code>ping 127.0.0.1</code></td><td></td></tr>
+                                    <tr><td>3</td><td>Проверить свой IP-адрес</td><td><code>ping <свой IP></code></td><td></td></tr>
+                                    <tr><td>4</td><td>Проверить шлюз</td><td><code>ping <шлюз></code></td><td></td></tr>
+                                    <tr><td>5</td><td>Проверить внешний узел</td><td><code>ping mchs.gov.ru</code></td><td></td></tr>
+                                    <tr><td>6</td><td>Определить маршрут до внешнего узла</td><td><code>tracert mchs.gov.ru</code></td><td></td></tr>
+                                    <tr><td>7</td><td>Просмотреть активные соединения</td><td><code>netstat -an</code></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="info-box">
+                            <h6>Если команда не выполняется</h6>
+                            <p>Убедитесь, что командная строка запущена от имени администратора (для некоторых ключей), и что сетевой адаптер включён. В учебной аудитории доступ к внешним сайтам может быть ограничен — в этом случае используйте адрес шлюза или локального сервера.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="task">
+                        <h2>Задание</h2>
+                        <p>На основе выполненных команд ответьте на вопросы:</p>
+                        <ol>
+                            <li>Какой IP-адрес и маска подсети у вашего компьютера?</li>
+                            <li>Совпадает ли подсеть компьютера с подсетью шлюза?</li>
+                            <li>Доступен ли шлюз? Сколько времени отклика?</li>
+                            <li>Доступен ли внешний узел (mchs.gov.ru)? Если нет — на каком узле <code>tracert</code> прекращается?</li>
+                            <li>Есть ли в <code>netstat -an</code> активные соединения с внешними адресами? Какие порты используются?</li>
+                        </ol>
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>При диагностике в реальной сети подразделения не изменяйте настройки без разрешения администратора. Все команды на этом занятии — только для чтения информации.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <p>Составьте памятку (5–7 пунктов) «Порядок действий при потере связи в локальной сети пожарной части». Включите команды, которые нужно выполнить в первую очередь, и объясните, что означает каждый результат.</p>
+                    </section>
+
+                    <section class="lsec" id="questions">
+                        <h2>Вопросы для самопроверки</h2>
+                        <ul>
+                            <li>Зачем начинать диагностику с <code>ping 127.0.0.1</code>?</li>
+                            <li>Чем <code>ipconfig</code> отличается от <code>ipconfig /all</code>?</li>
+                            <li>Что показывает <code>tracert</code> и как по нему определить проблемный участок?</li>
+                            <li>Почему отсутствие ответа на <code>ping</code> не всегда означает неисправность?</li>
+                            <li>Как <code>netstat</code> помогает проверить работу информационной системы?</li>
+                        </ul>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-43.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ 43. Анализ топологий компьютерных сетей</span>
+                </a>
+                <a href="pz-45.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ 45. Настройка общего доступа к ресурсам в локальной сети</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>

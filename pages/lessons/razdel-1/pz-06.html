@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ПЗ 6 · Оценка технических характеристик материнской платы ПК · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-1.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-flask-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-1.html">Раздел 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 1.2</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>ПЗ 6</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#c98a3a">
+                    <i class="ri-flask-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Проведение оценки технических характеристик материнской платы ПК</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 1.2</span>
+                        <span>Практическое занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.02 · ДПК.3.1 · МР.03 · ПР.02</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#goal">Цель занятия</a>
+                        <a href="#theory">Характеристики МП</a>
+                        <a href="#practice">Практическая работа</a>
+                        <a href="#boards">Спецификации плат</a>
+                        <a href="#tasks">Задания для анализа</a>
+                        <a href="#discuss">Вопросы для обсуждения</a>
+                        <a href="#hw">Домашнее задание</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="goal">
+                        <h2>Цель занятия</h2>
+                        <p><strong>Научиться читать и анализировать спецификации материнских плат, понимать ключевые технические характеристики, оценивать совместимость компонентов и определять возможности модернизации компьютера.</strong></p>
+                        <div class="info-box">
+                            <h6>Формируемые компетенции:</h6>
+                            <ul>
+                                <li><b>ОК.02</b> — использовать современные средства поиска и анализа информации;</li>
+                                <li><b>ДПК.3.1</b> — работать с программным обеспечением и аппаратными средствами ПС;</li>
+                                <li><b>ПР.02</b> — понимать принципы устройства и функционирования современных компьютеров.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="theory">
+                        <h2>Ключевые характеристики материнской платы</h2>
+                        <p>При оценке материнской платы необходимо обращать внимание на следующие параметры:</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Характеристика</th>
+                                        <th>Что означает</th>
+                                        <th>На что влияет</th>
+                                        <th>Примеры значений</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>1. Сокет (Socket)</strong></td>
+                                        <td>Разъем для установки процессора</td>
+                                        <td>Совместимость с ЦП</td>
+                                        <td>LGA 1700 (Intel), AM5 (AMD)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>2. Чипсет</strong></td>
+                                        <td>Набор микросхем системной логики</td>
+                                        <td>Поддержка PCIe, USB, разгон, количество портов</td>
+                                        <td>Z790 (топ), B760 (середина), H610 (бюджет)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>3. Форм-фактор</strong></td>
+                                        <td>Размер и расположение крепежных отверстий</td>
+                                        <td>Совместимость с корпусом</td>
+                                        <td>ATX, Micro-ATX, Mini-ITX</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>4. Слоты памяти (DIMM)</strong></td>
+                                        <td>Разъемы для установки ОЗУ</td>
+                                        <td>Максимальный объем и тип памяти</td>
+                                        <td>4x DDR5, макс. 128 ГБ, до 5600 МГц</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>5. Слоты расширения (PCIe)</strong></td>
+                                        <td>Разъемы для видеокарт, звуковых карт и др.</td>
+                                        <td>Возможности расширения</td>
+                                        <td>1x PCIe 5.0 x16, 2x PCIe 4.0 x1</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>6. Разъемы накопителей</strong></td>
+                                        <td>Подключение HDD, SSD</td>
+                                        <td>Количество и скорость дисков</td>
+                                        <td>4x SATA III, 2x M.2 NVMe</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>7. Порты ввода-вывода</strong></td>
+                                        <td>Внешние разъемы на задней панели</td>
+                                        <td>Подключение периферии</td>
+                                        <td>USB-C, HDMI, DisplayPort, Ethernet, Wi-Fi</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практическая работа: Анализ спецификаций</h2>
+                        <p>Изучите данные трех материнских плат и выполните задания ниже. Работа выполняется в тетради или файле .docx.</p>
+                    </section>
+
+                    <section class="lsec" id="boards">
+                        <h3>Карточки плат</h3>
+
+                        <div class="info-box">
+                            <h6>Плата №1: ASUS Prime B760M-A D4</h6>
+                            <ul>
+                                <li><strong>Сокет:</strong> LGA 1700</li>
+                                <li><strong>Чипсет:</strong> Intel B760</li>
+                                <li><strong>Форм-фактор:</strong> Micro-ATX</li>
+                                <li><strong>Память:</strong> 4x DIMM DDR4, макс. 128 ГБ, до 5333 МГц</li>
+                                <li><strong>Слоты PCIe:</strong> 1x PCIe 4.0 x16, 2x PCIe 3.0 x1</li>
+                                <li><strong>Накопители:</strong> 4x SATA III, 2x M.2 (PCIe 4.0 x4)</li>
+                                <li><strong>Порты:</strong> USB 3.2 Gen 2, USB-C, HDMI, DisplayPort, Gigabit Ethernet</li>
+                                <li><strong>Особенности:</strong> Нет встроенного Wi-Fi, базовая система охлаждения</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <h6>Плата №2: MSI MPG Z790 Carbon WiFi</h6>
+                            <ul>
+                                <li><strong>Сокет:</strong> LGA 1700</li>
+                                <li><strong>Чипсет:</strong> Intel Z790</li>
+                                <li><strong>Форм-фактор:</strong> ATX</li>
+                                <li><strong>Память:</strong> 4x DIMM DDR5, макс. 128 ГБ, до 7200+ МГц</li>
+                                <li><strong>Слоты PCIe:</strong> 1x PCIe 5.0 x16, 1x PCIe 4.0 x16 (x4), 2x PCIe 4.0 x1</li>
+                                <li><strong>Накопители:</strong> 4x SATA III, 4x M.2 (PCIe 4.0 x4)</li>
+                                <li><strong>Порты:</strong> USB 3.2 Gen 2x2 (20 Гбит/с), USB-C, HDMI, 2.5G Ethernet, Wi-Fi 6E</li>
+                                <li><strong>Особенности:</strong> Поддержка разгона, усиленная система питания, встроенный Wi-Fi</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <h6>Плата №3: Gigabyte A620M Gaming X</h6>
+                            <ul>
+                                <li><strong>Сокет:</strong> AM5</li>
+                                <li><strong>Чипсет:</strong> AMD A620</li>
+                                <li><strong>Форм-фактор:</strong> Micro-ATX</li>
+                                <li><strong>Память:</strong> 2x DIMM DDR5, макс. 64 ГБ, до 6400 МГц</li>
+                                <li><strong>Слоты PCIe:</strong> 1x PCIe 4.0 x16, 1x PCIe 3.0 x1</li>
+                                <li><strong>Накопители:</strong> 4x SATA III, 1x M.2 (PCIe 4.0 x4)</li>
+                                <li><strong>Порты:</strong> USB 3.2 Gen 1, HDMI, DisplayPort, Gigabit Ethernet</li>
+                                <li><strong>Особенности:</strong> Бюджетная плата для AMD Ryzen 7000, нет поддержки разгона</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="tasks">
+                        <h3>Задания для анализа</h3>
+                        <ol>
+                            <li><strong>Определите совместимость процессоров:</strong>
+                                <ul>
+                                    <li>Какой процессор Intel можно установить в плату №1? (Подсказка: поколение Core)</li>
+                                    <li>Можно ли установить процессор AMD Ryzen 5 7600 в плату №1? Почему?</li>
+                                    <li>Какой сокет у платы №3 и какие процессоры AMD она поддерживает?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Оцените возможности модернизации:</strong>
+                                <ul>
+                                    <li>Какая плата поддерживает максимальный объем ОЗУ? Сколько слотов для памяти?</li>
+                                    <li>В какую плату можно установить две видеокарты (SLI/CrossFire)?</li>
+                                    <li>Сколько SSD M.2 можно подключить к каждой плате?</li>
+                                </ul>
+                            </li>
+                            <li><strong>Определите назначение плат:</strong>
+                                <ul>
+                                    <li>Какая плата подходит для бюджетного офисного ПК?</li>
+                                    <li>Какая плата подойдет для мощного игрового или рабочего ПК с разгоном?</li>
+                                    <li>Какая плата оптимальна для компактного ПК в небольшом корпусе?</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="lsec" id="discuss">
+                        <h2>Вопросы для обсуждения</h2>
+                        <ol>
+                            <li>Почему материнская плата с сокетом LGA 1700 не подойдет для процессора AMD?</li>
+                            <li>Что важнее при выборе материнской платы: чипсет или количество слотов расширения?</li>
+                            <li>Почему для сервера или рабочей станции важнее надежность материнской платы, чем для домашнего ПК?</li>
+                            <li>Как форм-фактор материнской платы влияет на выбор корпуса?</li>
+                        </ol>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <div class="warn-box">
+                            <h6>Задание:</h6>
+                            <p>Найдите на сайте производителя (ASUS, MSI, Gigabyte, ASRock) или в интернет-магазине подробную спецификацию любой материнской платы.</p>
+                            <p>Выпишите все ключевые характеристики (сокет, чипсет, форм-фактор, память, слоты PCIe, накопители, порты). Определите, для каких задач эта плата подходит и какие процессоры/память с ней совместимы.</p>
+                        </div>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-05.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ 5. Анализ комплектации АРМ</span>
+                </a>
+                <a href="pz-07.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ 7. Оценка характеристик ПЗУ ПК</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>

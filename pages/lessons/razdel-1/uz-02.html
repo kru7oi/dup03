@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>УЗ 2 · Виды АС. Классификация ИС · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-1.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-article-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-1.html">Раздел 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 1.1</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>УЗ 2</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#c98a3a">
+                    <i class="ri-article-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Виды профессиональных автоматизированных систем. Классификация информационных систем</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 1.1</span>
+                        <span>Учебное занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.01 · ДПК.3.1 · ПР.01–07</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#goal">Цель и задачи</a>
+                        <a href="#scale">Классификация по масштабу</a>
+                        <a href="#processing">Классификация по обработке</a>
+                        <a href="#mchs-systems">АС МЧС России</a>
+                        <a href="#trends">Современные тенденции</a>
+                        <a href="#practice">Практическое закрепление</a>
+                        <a href="#hw">Домашнее задание</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="goal">
+                        <h2>Цель и задачи занятия</h2>
+                        <p><strong>Цель:</strong> научить классифицировать информационные и автоматизированные системы и применять эти знания для анализа систем, используемых в сфере пожарной безопасности и защиты от ЧС.</p>
+                        <h3>Задачи:</h3>
+                        <ul>
+                            <li>Изучить основные критерии классификации ИС и АС;</li>
+                            <li>Рассмотреть конкретные виды профессиональных АС, применяемых в МЧС России;</li>
+                            <li>Развить навык критической оценки применимости той или иной системы.</li>
+                        </ul>
+                    </section>
+
+                    <section class="lsec" id="scale">
+                        <h2>Классификация АС по масштабу (уровню управления)</h2>
+                        <div class="features">
+                            <div class="feature">
+                                <h4>Локальные</h4>
+                                <p>Охватывают одно рабочее место или небольшое подразделение.</p>
+                                <p><em>Пример: АРМ начальника караула для учёта личного состава и ПТВ.</em></p>
+                            </div>
+                            <div class="feature">
+                                <h4>Корпоративные (ведомственные)</h4>
+                                <p>Охватывают организацию или гарнизон целиком.</p>
+                                <p><em>Пример: внутренняя информационная сеть пожарно-спасательного гарнизона Москвы.</em></p>
+                            </div>
+                            <div class="feature">
+                                <h4>Государственные (отраслевые)</h4>
+                                <p>Масштаба всей страны или отрасли.</p>
+                                <p><em>Пример: системы МЧС России, интегрированные с РСЧС.</em></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="processing">
+                        <h2>Классификация АС по характеру обработки данных</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Тип системы</th>
+                                        <th>Назначение</th>
+                                        <th>Пример из практики</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Справочно-поисковые</strong></td>
+                                        <td>Хранение и выдача информации по запросу</td>
+                                        <td>Электронная карта города с пожарными гидрантами и водоисточниками</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Решающие (управляющие)</strong></td>
+                                        <td>Предлагают или автоматически выполняют управленческие воздействия</td>
+                                        <td>Система автоматического расчёта сил и средств на пожаре</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Экспертные</strong></td>
+                                        <td>Имитируют рассуждения эксперта-человека</td>
+                                        <td>Система оценки пожарного риска здания</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="mchs-systems">
+                        <h2>Профессиональные АС в деятельности МЧС России</h2>
+
+                        <h3>1. АС ОКСИОН</h3>
+                        <div class="info-box">
+                            <h6>Общероссийская комплексная система информирования и оповещения населения</h6>
+                            <p><strong>Назначение:</strong> доведение сигналов оповещения и экстренной информации до населения через уличные информационные терминалы, теле- и радиовещание, мобильные приложения.</p>
+                            <p><em>Источник: официальный сайт МЧС России (mchs.gov.ru)</em></p>
+                        </div>
+
+                        <h3>2. АИС «Электронный инспектор»</h3>
+                        <div class="info-box">
+                            <h6>Автоматизированная информационная система государственного пожарного надзора</h6>
+                            <p><strong>Назначение:</strong> автоматизация надзорной деятельности, ведение реестра проверок, реализация риск-ориентированного подхода (планирование проверок на основе категории риска объекта), формирование предписаний и отчётной документации. Это основной профессиональный инструмент инспектора ГПН.</p>
+                            <p><em>Источник: официальный сайт МЧС России (mchs.gov.ru)</em></p>
+                        </div>
+
+                        <h3>3. Система-112 (ЕДДС)</h3>
+                        <div class="info-box">
+                            <h6>Единая дежурно-диспетчерская служба</h6>
+                            <p><strong>Назначение:</strong> интеграция вызовов от населения, автоматическая геолокация звонящего, маршрутизация вызова в нужную службу (пожарная охрана, скорая, полиция) и контроль времени реагирования.</p>
+                            <p><em>Источник: Федеральный закон от 21.12.1994 № 68-ФЗ «О защите населения и территорий от ЧС природного и техногенного характера»</em></p>
+                        </div>
+
+                        <h3>4. Геоинформационные системы (ГИС)</h3>
+                        <div class="info-box">
+                            <h6>ГИС пожарно-спасательных подразделений</h6>
+                            <p><strong>Назначение:</strong> визуализация оперативной обстановки на электронной карте, наложение слоёв (границы участков выезда, расположение водоисточников, опасные химические объекты).</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="trends">
+                        <h2>Современные тенденции развития АС в ЧС</h2>
+                        <div class="features">
+                            <div class="feature">
+                                <h4>Большие данные (Big Data)</h4>
+                                <p>Анализ тысяч прошлых пожаров для прогнозирования мест возникновения новых возгораний.</p>
+                            </div>
+                            <div class="feature">
+                                <h4>Интернет вещей (IoT)</h4>
+                                <p>Датчики, которые самостоятельно передают сигнал о задымлении напрямую в диспетчерскую.</p>
+                            </div>
+                            <div class="feature">
+                                <h4>Искусственный интеллект (ИИ)</h4>
+                                <p>Распознавание образов: анализ видеопотока для автоматического обнаружения огня или дыма.</p>
+                            </div>
+                            <div class="feature">
+                                <h4>Облачные технологии</h4>
+                                <p>Интеграция систем, совместная работа с данными из любой точки.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практическое закрепление (мини-кейс)</h2>
+                        <div class="info-box">
+                            <h6>Задание для работы в парах:</h6>
+                            <p>Определите тип системы по масштабу и характеру обработки данных для следующей задачи:</p>
+                            <p><strong>«Необходимо автоматически рассчитать необходимое количество стволов и пожарных автомобилей для тушения пожара на складе класса Ф5.2, исходя из его площади и огнестойкости конструкций».</strong></p>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Правильный ответ:</h6>
+                            <p>Локальная или гарнизонная, <strong>решающая (или экспертная)</strong> автоматизированная система.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <div class="warn-box">
+                            <h6>Задание:</h6>
+                            <ol>
+                                <li>Найти на официальных ресурсах (mchs.gov.ru, garant.ru) описание одной из систем: <strong>АИС «Электронный инспектор»</strong> или <strong>АС ОКСИОН</strong>.</li>
+                                <li>Законспектировать:
+                                    <ul>
+                                        <li>основную цель системы;</li>
+                                        <li>какие виды обеспечения (из 5 изученных на прошлом занятии) в ней задействованы.</li>
+                                    </ul>
+                                </li>
+                                <li>Оценить достоверность источника (согласно алгоритму четырёх «А»).</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="lsec">
+                        <h2>Связь с будущей практикой</h2>
+                        <p>Правильный выбор и понимание типа системы позволяет специалисту пожарной безопасности эффективно решать задачи дежурства, профилактики и тушения. Навыки работы с этими системами вы будете отрабатывать на практических занятиях в рамках последующих разделов (работа с БД, Visio, Excel).</p>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="uz-01.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">УЗ 1. Профессиональные АС</span>
+                </a>
+                <a href="pz-01.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ 1. Анализ АСУ различного назначения</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол">
+                <i class="ri-fire-fill"></i>
+            </a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол">
+                <i class="ri-home-5-line"></i>
+            </a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий">
+                <i class="ri-book-2-line"></i>
+            </a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе">
+                <i class="ri-information-line"></i>
+            </a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель">
+                <i class="ri-user-star-line"></i>
+            </a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему">
+                <i class="ri-moon-line"></i>
+            </button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>

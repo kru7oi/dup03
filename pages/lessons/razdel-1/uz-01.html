@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>УЗ 1 · Профессиональные автоматизированные системы · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-1.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-article-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-1.html">Раздел 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 1.1</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>УЗ 1</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#c98a3a">
+                    <i class="ri-article-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Профессиональные автоматизированные системы</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 1.1</span>
+                        <span>Учебное занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.01 · ДПК.3.1 · ПР.01–07</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#goal">Цель и задачи</a>
+                        <a href="#concepts">Базовые понятия</a>
+                        <a href="#definitions">ИС и АС</a>
+                        <a href="#structure">Структура АС</a>
+                        <a href="#arm">АРМ специалиста</a>
+                        <a href="#quiz">Закрепление</a>
+                        <a href="#hw">Домашнее задание</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="goal">
+                        <h2>Цель и задачи занятия</h2>
+                        <p><strong>Цель:</strong> сформировать системное представление о понятиях «информационная система» и «автоматизированная система», а также об их роли в профессиональной деятельности специалиста пожарной безопасности.</p>
+                        <h3>Задачи:</h3>
+                        <ul>
+                            <li>Раскрыть базовые понятия: данные, информация, система, ИС, АС, АРМ;</li>
+                            <li>Изучить структуру и обеспечивающие подсистемы АС;</li>
+                            <li>Показать практическую значимость АС для оценки рисков и управления в ЧС.</li>
+                        </ul>
+                    </section>
+
+                    <section class="lsec" id="concepts">
+                        <h2>Базовые понятия: от данных к системе</h2>
+                        <p>Для понимания темы необходимо чётко разграничить три уровня:</p>
+                        <div class="features">
+                            <div class="feature">
+                                <h4>Данные</h4>
+                                <p>Факты, цифры, сигналы, зафиксированные на носителе, но ещё не осмысленные.</p>
+                                <p><em>Пример: показание датчика дыма «концентрация CO 0.5%».</em></p>
+                            </div>
+                            <div class="feature">
+                                <h4>Информация</h4>
+                                <p>Осмысленные данные, имеющие ценность для принятия решений.</p>
+                                <p><em>Пример: «В помещении №15 концентрация CO превышает ПДК, требуется эвакуация».</em></p>
+                            </div>
+                            <div class="feature">
+                                <h4>Система</h4>
+                                <p>Совокупность взаимосвязанных элементов, обладающих свойствами, которых нет у отдельных частей (системный эффект).</p>
+                                <p><em>Пример: пожарный автомобиль + боевой расчёт + радиостанция + устав = система тушения пожара.</em></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="definitions">
+                        <h2>Информационная и автоматизированная системы</h2>
+                        <div class="info-box">
+                            <h6>Определение 1: Информационная система (ИС)</h6>
+                            <p><strong>ИС</strong> — взаимосвязанная совокупность средств, методов и персонала, используемых для хранения, обработки и выдачи информации в интересах достижения поставленной цели.</p>
+                        </div>
+                        <div class="info-box">
+                            <h6>Определение 2: Автоматизированная система (АС)</h6>
+                            <p><strong>АС</strong> — информационная система, в которой функции сбора, обработки, передачи и отображения информации выполняются с использованием вычислительной техники и программного обеспечения <strong>при обязательном участии человека</strong>.</p>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Важно!</h6>
+                            <p>Не путайте <strong>автоматическую</strong> систему (работает без участия человека, например, спринклерная система пожаротушения) и <strong>автоматизированную</strong> систему (человек является неотъемлемым звеном управления, например, АРМ диспетчера).</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="structure">
+                        <h2>Структура автоматизированной системы</h2>
+                        <p>Любая профессиональная АС состоит из пяти видов обеспечения (подсистем). Рассмотрим их на примере <strong>АРМ инспектора государственного пожарного надзора (ГПН)</strong>:</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Вид обеспечения</th>
+                                        <th>Состав</th>
+                                        <th>Пример для АРМ инспектора ГПН</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td><strong>Техническое (аппаратное)</strong></td>
+                                        <td>Компьютеры, серверы, принтеры, средства связи</td>
+                                        <td>ПК, сервер, принтер, сканер, средства защищённой связи</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td><strong>Программное (ПО)</strong></td>
+                                        <td>ОС, СУБД, прикладное ПО</td>
+                                        <td>Astra Linux / Windows, СУБД, ПО для ведения реестра проверок</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td><strong>Информационное</strong></td>
+                                        <td>Базы данных, справочники, НПА</td>
+                                        <td>ФЗ-69, ФЗ-123, база объектов защиты, классификаторы нарушений</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td><strong>Организационное</strong></td>
+                                        <td>Инструкции, регламенты, графики</td>
+                                        <td>Должностные инструкции, регламенты, графики плановых проверок</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td><strong>Правовое</strong></td>
+                                        <td>ФЗ, приказы, нормативные акты</td>
+                                        <td>Законы, регламентирующие сбор и обработку информации, защита ПДн</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="arm">
+                        <h2>Автоматизированное рабочее место (АРМ)</h2>
+                        <div class="info-box">
+                            <h6>Определение</h6>
+                            <p><strong>АРМ</strong> — базовый, элементарный компонент любой автоматизированной системы, представляющий собой совокупность программно-аппаратных средств, предназначенных для автоматизации функций конкретного специалиста.</p>
+                        </div>
+                        <h3>Примеры АРМ в пожарной безопасности:</h3>
+                        <div class="features">
+                            <div class="feature">
+                                <h4>АРМ дежурного диспетчера</h4>
+                                <p>Пожарно-спасательного гарнизона: приём вызовов, маршрутизация, учёт сил и средств.</p>
+                            </div>
+                            <div class="feature">
+                                <h4>АРМ руководителя тушения пожара (РТП)</h4>
+                                <p>На месте ЧС: защищённый планшет с картой и тактической информацией.</p>
+                            </div>
+                            <div class="feature">
+                                <h4>АРМ инспектора ГПН</h4>
+                                <p>Ведение реестра проверок, расчёт пожарных рисков, формирование предписаний.</p>
+                            </div>
+                            <div class="feature">
+                                <h4>АРМ начальника караула</h4>
+                                <p>Учёт личного состава, ПТВ, планирование занятий.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="quiz">
+                        <h2>Закрепление материала</h2>
+                        <h3>Блиц-опрос:</h3>
+                        <ol>
+                            <li>В чём ключевое отличие информационной системы от автоматизированной?</li>
+                            <li>Назовите один элемент <em>информационного</em> обеспечения АРМ инспектора ГПН.</li>
+                            <li>Чем отличается автоматическая система от автоматизированной?</li>
+                        </ol>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <div class="warn-box">
+                            <h6>Задание:</h6>
+                            <p>Подготовить краткое сообщение (на 2–3 минуты) на тему: <strong>«Пример использования автоматизированной системы в работе пожарной охраны, о котором вы узнали из открытых источников»</strong>.</p>
+                            <p><em>Рекомендуемые источники: mchs.gov.ru, garant.ru</em></p>
+                        </div>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="../../razdel-1.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">К разделу</span>
+                </a>
+                <a href="uz-02.html" class="nav-btn next">
+                    <span class="nav-label">УЗ 2. Виды АС. Классификация ИС</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол">
+                <i class="ri-fire-fill"></i>
+            </a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол">
+                <i class="ri-home-5-line"></i>
+            </a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий">
+                <i class="ri-book-2-line"></i>
+            </a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе">
+                <i class="ri-information-line"></i>
+            </a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель">
+                <i class="ri-user-star-line"></i>
+            </a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему">
+                <i class="ri-moon-line"></i>
+            </button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>

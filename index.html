@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ДУП.03 · Информационные системы управления в ЧС</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/flappy.css">
+</head>
+<body class="desktop">
+
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <main class="desktop-area" aria-label="Рабочий стол">
+        <div class="desktop-icons">
+            <button class="desktop-icon" data-folder="sem1" title="Семестр 1 · 68 часов">
+                <span class="di-folder" style="--tile:#c98a3a" aria-hidden="true">
+                    <span class="folder-tab"></span><span class="folder-body"></span>
+                </span>
+                <span class="di-label">Семестр 1</span>
+            </button>
+
+            <button class="desktop-icon" data-folder="sem2" title="Семестр 2 · 76 часов">
+                <span class="di-folder" style="--tile:#8a9a5b" aria-hidden="true">
+                    <span class="folder-tab"></span><span class="folder-body"></span>
+                </span>
+                <span class="di-label">Семестр 2</span>
+            </button>
+
+            <button class="desktop-icon" data-folder="ref" title="Справочники">
+                <span class="di-folder" style="--tile:#b86a4a" aria-hidden="true">
+                    <span class="folder-tab"></span><span class="folder-body"></span>
+                </span>
+                <span class="di-label">Справочники</span>
+            </button>
+
+            <button class="desktop-icon" data-folder="games" title="Игры">
+                <span class="di-folder" style="--tile:#9a6a8a" aria-hidden="true">
+                    <span class="folder-tab"></span><span class="folder-body"></span>
+                </span>
+                <span class="di-label">Игры</span>
+            </button>
+        </div>
+    </main>
+
+    <div class="start-menu" id="startMenu" role="dialog" aria-label="Пуск" aria-hidden="true">
+        <div class="start-search">
+            <i class="ri-search-line"></i>
+            <input type="search" id="startSearch" placeholder="Поиск разделов..." autocomplete="off">
+        </div>
+        <div class="start-scroll">
+            <div class="start-section">
+                <h3 class="start-heading">Разделы</h3>
+                <div class="start-grid" id="startSections"></div>
+            </div>
+            <div class="start-section">
+                <h3 class="start-heading">Страницы</h3>
+                <div class="start-grid start-grid--compact">
+                    <a href="pages/sections.html" class="start-item">
+                        <span class="si-tile" style="--tile:#b89a5a"><i class="ri-stack-line"></i></span>
+                        <span class="si-body"><span class="si-title">Все разделы</span></span>
+                    </a>
+                    <a href="pages/glossary.html" class="start-item">
+                        <span class="si-tile" style="--tile:#8a9a5b"><i class="ri-book-2-line"></i></span>
+                        <span class="si-body"><span class="si-title">Глоссарий</span></span>
+                    </a>
+                    <a href="pages/about.html" class="start-item">
+                        <span class="si-tile" style="--tile:#9a8a7a"><i class="ri-information-line"></i></span>
+                        <span class="si-body"><span class="si-title">О курсе</span></span>
+                    </a>
+                    <a href="pages/teacher.html" class="start-item">
+                        <span class="si-tile" style="--tile:#c98a3a"><i class="ri-user-star-line"></i></span>
+                        <span class="si-body"><span class="si-title">Преподаватель</span></span>
+                    </a>
+                </div>
+            </div>
+            <div class="start-section">
+                <h3 class="start-heading">Игры</h3>
+                <div class="start-grid start-grid--compact">
+                    <button type="button" class="start-item" data-open-game="dispatch">
+                        <span class="si-tile" style="--tile:#d68a2e"><i class="ri-alarm-warning-line"></i></span>
+                        <span class="si-body">
+                            <span class="si-title">Диспетчер 112</span>
+                            <span class="si-meta">Приём вызовов</span>
+                        </span>
+                    </button>
+                    <button type="button" class="start-item" data-open-game="flappy">
+                        <span class="si-tile" style="--tile:#5a8a9a"><i class="ri-flight-takeoff-line"></i></span>
+                        <span class="si-body">
+                            <span class="si-title">Пожарный вертолёт</span>
+                            <span class="si-meta">Полёт над очагом</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <p class="start-empty" id="startEmpty" hidden>Ничего не найдено</p>
+        </div>
+    </div>
+
+    <div class="window-backdrop" id="windowBackdrop"></div>
+
+    <div class="window" id="window" role="dialog" aria-modal="true" aria-labelledby="windowTitle" aria-hidden="true">
+        <header class="window-titlebar">
+            <span class="window-title-icon" aria-hidden="true"><i class="ri-folder-fill"></i></span>
+            <span class="window-title" id="windowTitle">Папка</span>
+            <button class="window-close" id="windowClose" aria-label="Закрыть">
+                <i class="ri-close-line"></i>
+            </button>
+        </header>
+        <div class="window-meta" id="windowMeta"></div>
+        <div class="window-body">
+            <ul class="window-list" id="windowList"></ul>
+        </div>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <button class="tb-btn tb-start" id="startBtn" aria-label="Пуск" aria-expanded="false">
+                <i class="ri-fire-fill"></i>
+            </button>
+            <button class="tb-btn" id="searchBtn" aria-label="Поиск">
+                <i class="ri-search-line"></i>
+            </button>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="pages/sections.html" class="tb-btn" title="Разделы" aria-label="Разделы">
+                <i class="ri-stack-line"></i>
+            </a>
+            <a href="pages/glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий">
+                <i class="ri-book-2-line"></i>
+            </a>
+            <a href="pages/about.html" class="tb-btn" title="О курсе" aria-label="О курсе">
+                <i class="ri-information-line"></i>
+            </a>
+            <a href="pages/teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель">
+                <i class="ri-user-star-line"></i>
+            </a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему">
+                <i class="ri-moon-line"></i>
+            </button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <!-- ================= Диспетчер 112 ================= -->
+    <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-hidden="true">
+        <div class="game-window">
+            <header class="window-titlebar">
+                <span class="window-title-icon" aria-hidden="true"><i class="ri-gamepad-line"></i></span>
+                <span class="window-title" id="gameTitle">Диспетчер 112</span>
+                <button class="window-close" id="gameClose" aria-label="Закрыть игру">
+                    <i class="ri-close-line"></i>
+                </button>
+            </header>
+
+            <div class="game-body">
+                <div class="game-screen" id="gameStart">
+                    <div class="game-hero">
+                        <div class="game-hero-icon"><i class="ri-alarm-warning-line"></i></div>
+                        <h2>Диспетчер 112</h2>
+                        <p>Вы — оператор единой дежурно-диспетчерской службы. Принимайте вызовы и направляйте на них правильные службы, пока не истекло время.</p>
+                        <ul class="game-rules">
+                            <li><span class="rule-key" data-service="fire">01</span> Пожарная — пожары, возгорания, обрушения</li>
+                            <li><span class="rule-key" data-service="police">02</span> Полиция — кражи, подозрительные предметы, порядок</li>
+                            <li><span class="rule-key" data-service="ambulance">03</span> Скорая — пострадавшие, отравления, плохое самочувствие</li>
+                            <li><span class="rule-key" data-service="gas">04</span> Газовая — утечки газа, запах, химические аварии</li>
+                        </ul>
+                        <button class="game-btn game-btn--primary" id="gameStartBtn">
+                            <i class="ri-play-fill"></i> Начать смену
+                        </button>
+                    </div>
+                </div>
+
+                <div class="game-screen game-screen--play" id="gamePlay" hidden>
+                    <div class="game-hud">
+                        <div class="hud-item">
+                            <span class="hud-label">Счёт</span>
+                            <span class="hud-value" id="gameScore">0</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">Время</span>
+                            <span class="hud-value" id="gameTime">01:30</span>
+                        </div>
+                        <div class="hud-item">
+                            <span class="hud-label">Рекорд</span>
+                            <span class="hud-value" id="gameBest">0</span>
+                        </div>
+                    </div>
+                    <div class="game-calls" id="gameCalls"></div>
+                    <div class="game-services" id="gameServices">
+                        <button class="service-btn" data-service="fire"><span class="service-code">01</span><span class="service-name">Пожарная</span></button>
+                        <button class="service-btn" data-service="police"><span class="service-code">02</span><span class="service-name">Полиция</span></button>
+                        <button class="service-btn" data-service="ambulance"><span class="service-code">03</span><span class="service-name">Скорая</span></button>
+                        <button class="service-btn" data-service="gas"><span class="service-code">04</span><span class="service-name">Газовая</span></button>
+                    </div>
+                    <p class="game-hint" id="gameHint">Выберите вызов, затем нажмите на службу</p>
+                </div>
+
+                <div class="game-screen" id="gameEnd" hidden>
+                    <div class="game-hero">
+                        <div class="game-hero-icon"><i class="ri-award-line"></i></div>
+                        <h2>Смена окончена</h2>
+                        <p class="game-end-score">Ваш счёт: <strong id="gameFinalScore">0</strong></p>
+                        <p class="game-end-best" id="gameBestNote"></p>
+                        <button class="game-btn game-btn--primary" id="gameRestartBtn">
+                            <i class="ri-restart-line"></i> Играть снова
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= Пожарный вертолёт ================= -->
+    <div class="game-modal" id="flappyModal" role="dialog" aria-modal="true" aria-labelledby="flappyTitle" aria-hidden="true">
+        <div class="game-window game-window--flappy">
+            <header class="window-titlebar">
+                <span class="window-title-icon" aria-hidden="true"><i class="ri-flight-takeoff-line"></i></span>
+                <span class="window-title" id="flappyTitle">Пожарный вертолёт</span>
+                <button class="window-close" id="flappyClose" aria-label="Закрыть игру">
+                    <i class="ri-close-line"></i>
+                </button>
+            </header>
+
+            <div class="flappy-body">
+                <div class="flappy-stage">
+                    <canvas id="flappyCanvas" width="480" height="640"></canvas>
+
+                    <div class="flappy-overlay" id="flappyStart">
+                        <div class="game-hero">
+                            <div class="game-hero-icon"><i class="ri-flight-takeoff-line"></i></div>
+                            <h2>Пожарный вертолёт</h2>
+                            <p>Вы за штурвалом вертолёта МЧС. Пролетайте между столбами дыма над горящим лесом. Клик, тап или пробел — подъём.</p>
+                            <button class="game-btn game-btn--primary" id="flappyStartBtn">
+                                <i class="ri-play-fill"></i> Начать полёт
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flappy-overlay is-hidden" id="flappyEnd">
+                        <div class="game-hero">
+                            <div class="game-hero-icon"><i class="ri-award-line"></i></div>
+                            <h2>Полёт завершён</h2>
+                            <p class="game-end-score">Ваш счёт: <strong id="flappyFinalScore">0</strong></p>
+                            <p class="game-end-best" id="flappyBestNote"></p>
+                            <button class="game-btn game-btn--primary" id="flappyRestartBtn">
+                                <i class="ri-restart-line"></i> Играть снова
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/flappy.js"></script>
+</body>
+</html>

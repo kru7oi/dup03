@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ПЗ 11 · Оценка устройств вывода информации · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-1.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-flask-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-1.html">Раздел 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 1.2</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>ПЗ 11</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#c98a3a">
+                    <i class="ri-flask-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Проведение оценки устройства вывода информации</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 1.2</span>
+                        <span>Практическое занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.02 · ДПК.3.1 · МР.03 · ПР.02</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#setup">Подготовка</a>
+                        <a href="#theory">Теория</a>
+                        <a href="#practice">Практика</a>
+                        <a href="#result">Результат</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="setup">
+                        <h2>Подготовка</h2>
+                        <p>Перед занятием вспомни:</p>
+                        <ul>
+                            <li>Что такое устройство вывода и его роль в ИС</li>
+                            <li>Какие устройства вывода ты используешь ежедневно</li>
+                            <li>Что такое АРМ (с предыдущих занятий)</li>
+                            <li>Чем отличается разрешение экрана от разрешения печати</li>
+                        </ul>
+                    </section>
+
+                    <section class="lsec" id="theory">
+                        <h2>Теория</h2>
+
+                        <h3>Что такое устройства вывода</h3>
+                        <p><b>Устройства вывода</b> — это технические средства, которые преобразуют цифровую информацию из компьютера в форму, воспринимаемую человеком (визуальную, звуковую, тактильную) или в физический носитель (бумага, плёнка).</p>
+
+                        <h3>Классификация устройств вывода</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Группа</th>
+                                        <th>Устройства</th>
+                                        <th>Что выводят</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><b>Визуальные (экран)</b></td>
+                                        <td>Монитор, проектор, телевизор, индикаторная панель</td>
+                                        <td>Изображение, видео, интерфейсы</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Печатные (бумага)</b></td>
+                                        <td>Принтер, плоттер, МФУ, 3D-принтер</td>
+                                        <td>Документы, чертежи, планы, модели</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Звуковые</b></td>
+                                        <td>Колонки, наушники, звуковая сигнализация</td>
+                                        <td>Звук, голосовые сообщения, сигналы</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Специализированные</b></td>
+                                        <td>Табло оповещения, бегущие строки, индикаторы</td>
+                                        <td>Служебная и аварийная информация</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>Ключевые характеристики</h3>
+                        <ul>
+                            <li><b>Для монитора:</b> диагональ, разрешение (FHD, 2K, 4K), тип матрицы (IPS, TN, VA, OLED), частота обновления (Гц), цветопередача</li>
+                            <li><b>Для принтера:</b> тип (лазерный/струйный), разрешение печати (DPI), скорость (стр/мин), формат бумаги (A4, A3, A0)</li>
+                            <li><b>Для проектора:</b> яркость (люмены), разрешение, тип (DLP, LCD, LED), расстояние проекции</li>
+                            <li><b>Для плоттера:</b> максимальный формат (A1, A0), тип печати (струйный, лазерный), точность</li>
+                        </ul>
+
+                        <div class="warn-box">
+                            <h6>Специфика для ПС</h6>
+                            <p>В пожарной охране критически важны: <b>плоттеры</b> для печати планов эвакуации и чертежей в крупных форматах, <b>лазерные принтеры</b> для массовых предписаний и актов, <b>два монитора</b> на АРМ диспетчера для одновременной работы с картами и базами данных.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практика</h2>
+
+                        <h3>Задание 1. Подбор устройств вывода для АРМ</h3>
+                        <p>Для каждой профессиональной ситуации подбери оптимальный набор устройств вывода и обоснуй выбор.</p>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>АРМ / Ситуация</th>
+                                        <th>Набор устройств вывода</th>
+                                        <th>Обоснование (1-2 предложения)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>АРМ инспектора ГПН (работа с документами, печать предписаний)</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>АРМ диспетчера ПСГ (приём вызовов, работа с картами)</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>АРМ проектировщика систем противопожарной защиты (чертежи, планы эвакуации)</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Учебный класс для подготовки личного состава ПС</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>Задание 2. Анализ характеристик</h3>
+                        <p>Выбери <b>одно</b> устройство вывода (любое) и выпиши его 4 ключевые характеристики. Объясни, почему именно эти характеристики важны для профессионального использования.</p>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Устройство</th>
+                                        <th>Характеристика 1</th>
+                                        <th>Характеристика 2</th>
+                                        <th>Характеристика 3</th>
+                                        <th>Характеристика 4</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="result">
+                        <h2>Результат занятия</h2>
+                        <ul>
+                            <li>Знаю 4 группы устройств вывода и их назначение</li>
+                            <li>Умею подбирать устройства вывода под задачи АРМ</li>
+                            <li>Понимаю ключевые характеристики мониторов, принтеров, плоттеров, проекторов</li>
+                            <li>Могу обосновать выбор устройств для специалиста ПС</li>
+                        </ul>
+
+                        <h3>Домашнее задание</h3>
+                        <p>Найди в интернет-магазине электроники один монитор или принтер, подходящий для АРМ инспектора ГПН. Выпиши: название, ключевые характеристики (4-5 пунктов), цену. Обоснуй, почему эта модель подходит для работы инспектора.</p>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-10.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ 10. Оценка устройств ввода информации</span>
+                </a>
+                <a href="../../razdel-1.html" class="nav-btn next">
+                    <span class="nav-label">К разделу</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол">
+                <i class="ri-fire-fill"></i>
+            </a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол">
+                <i class="ri-home-5-line"></i>
+            </a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий">
+                <i class="ri-book-2-line"></i>
+            </a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе">
+                <i class="ri-information-line"></i>
+            </a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель">
+                <i class="ri-user-star-line"></i>
+            </a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему">
+                <i class="ri-moon-line"></i>
+            </button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>

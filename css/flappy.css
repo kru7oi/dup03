@@ -1,0 +1,73 @@
+/* =====================================================
+   Пожарный вертолёт — стили
+   ===================================================== */
+
+.game-window--flappy {
+    width: min(560px, 100%);
+    max-height: min(96vh, 900px);
+}
+
+.flappy-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow: hidden;
+}
+
+.flappy-stage {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 3 / 4;
+    max-height: calc(96vh - 100px);
+    background: #e8c88a;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.flappy-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.flappy-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 22, 15, 0.7);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    transition: opacity .2s, visibility .2s;
+}
+
+.flappy-overlay.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.flappy-overlay .game-hero { max-width: 100%; }
+.flappy-overlay .game-hero h2 { color: #ffffff; }
+.flappy-overlay .game-hero p { color: rgba(255, 255, 255, 0.85) !important; }
+.flappy-overlay .game-end-score { color: #ffffff !important; }
+.flappy-overlay .game-end-best  { color: rgba(255, 255, 255, 0.75) !important; }
+.flappy-overlay .game-hero-icon {
+    background: rgba(255, 255, 255, 0.15);
+    color: #f0d8a8;
+}
+
+@media (max-width: 720px) {
+    .game-window--flappy { max-height: 98vh; }
+    .flappy-body { padding: 8px; }
+    .flappy-overlay { padding: 14px; }
+}

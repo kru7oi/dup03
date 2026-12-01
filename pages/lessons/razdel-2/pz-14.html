@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ПЗ 14 · Анализ базового программного обеспечения ПК · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-2.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-flask-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-2.html">Раздел 2</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 2.1</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>ПЗ 14</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#b86a4a">
+                    <i class="ri-flask-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Проведение анализа базового программного обеспечения ПК</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 2.1</span>
+                        <span>Практическое занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.02 · ДПК.3.1 · ПР.02</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#setup">Подготовка</a>
+                        <a href="#theory">Теория</a>
+                        <a href="#practice">Практика</a>
+                        <a href="#result">Результат</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="setup">
+                        <h2>Подготовка</h2>
+                        <p>Перед занятием вспомни:</p>
+                        <ul>
+                            <li>Состав системного ПО (с предыдущего занятия)</li>
+                            <li>Как открыть сведения о системе в Windows</li>
+                            <li>Что такое автозагрузка и системные службы</li>
+                        </ul>
+                    </section>
+
+                    <section class="lsec" id="theory">
+                        <h2>Теория</h2>
+
+                        <h3>Цель детального анализа базового ПО</h3>
+                        <p>В отличие от ПЗ 1, где мы рассматривали общие понятия, здесь мы проводим <b>детальный анализ</b> базового ПО конкретного компьютера с использованием системных утилит. Это позволяет:</p>
+                        <ul>
+                            <li>выявить проблемы в работе системы;</li>
+                            <li>оптимизировать автозагрузку и службы;</li>
+                            <li>обеспечить информационную безопасность;</li>
+                            <li>спланировать модернизацию АРМ.</li>
+                        </ul>
+
+                        <h3>Инструменты анализа базового ПО</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Инструмент</th>
+                                        <th>Команда / Запуск</th>
+                                        <th>Что показывает</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><b>Сведения о системе</b></td><td><code>msinfo32</code></td><td>Полная информация об ОС, железе, драйверах</td></tr>
+                                    <tr><td><b>Версия Windows</b></td><td><code>winver</code></td><td>Версия и сборка ОС</td></tr>
+                                    <tr><td><b>Диагностика DirectX</b></td><td><code>dxdiag</code></td><td>Видеокарта, звук, устройства ввода</td></tr>
+                                    <tr><td><b>Диспетчер задач</b></td><td><code>Ctrl+Shift+Esc</code></td><td>Процессы, автозагрузка, производительность</td></tr>
+                                    <tr><td><b>Конфигурация системы</b></td><td><code>msconfig</code></td><td>Автозагрузка, службы, параметры загрузки</td></tr>
+                                    <tr><td><b>Командная строка</b></td><td><code>cmd</code> / <code>PowerShell</code></td><td>Сетевые настройки, диагностика</td></tr>
+                                    <tr><td><b>Параметры → Приложения</b></td><td>GUI</td><td>Список установленных программ</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>Что анализировать</h3>
+                        <ul>
+                            <li><b>Версия и сборка ОС:</b> актуальна ли, есть ли обновления безопасности</li>
+                            <li><b>Драйверы устройств:</b> все ли установлены, нет ли конфликтов</li>
+                            <li><b>Автозагрузка:</b> какие программы запускаются при старте (можно отключить лишнее)</li>
+                            <li><b>Службы:</b> какие системные службы работают, нужны ли все</li>
+                            <li><b>Сетевые настройки:</b> IP-адрес, DNS, состояние сетевых адаптеров</li>
+                            <li><b>Средства безопасности:</b> антивирус, брандмауэр, обновления</li>
+                        </ul>
+
+                        <div class="warn-box">
+                            <h6>Важно для специалиста ПС</h6>
+                            <p>На АРМ в пожарной охране часто возникают проблемы: устаревшие драйверы, лишние программы в автозагрузке, неактуальные обновления безопасности. Специалист, умеющий проводить базовый анализ СПО, может самостоятельно выявить и устранить многие проблемы до приезда IT-специалиста.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практика</h2>
+
+                        <h3>Задание 1. Детальный анализ базового ПО</h3>
+                        <p>С помощью системных утилит собери информацию о базовом ПО своего компьютера и заполни таблицу.</p>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Параметр</th>
+                                        <th>Инструмент</th>
+                                        <th>Значение</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><b>Версия ОС</b></td><td><code>winver</code></td><td></td></tr>
+                                    <tr><td><b>Полное имя компьютера</b></td><td><code>msinfo32</code></td><td></td></tr>
+                                    <tr><td><b>Версия BIOS/UEFI</b></td><td><code>msinfo32</code></td><td></td></tr>
+                                    <tr><td><b>Модель процессора</b></td><td><code>msinfo32</code></td><td></td></tr>
+                                    <tr><td><b>Объём ОЗУ</b></td><td><code>msinfo32</code></td><td></td></tr>
+                                    <tr><td><b>Видеокарта</b></td><td><code>dxdiag</code></td><td></td></tr>
+                                    <tr><td><b>Сетевой адаптер</b></td><td><code>ipconfig</code> в cmd</td><td></td></tr>
+                                    <tr><td><b>IP-адрес</b></td><td><code>ipconfig</code></td><td></td></tr>
+                                    <tr><td><b>Количество программ в автозагрузке</b></td><td>Диспетчер задач</td><td></td></tr>
+                                    <tr><td><b>Антивирус</b></td><td>Параметры → Обновление и безопасность</td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h3>Задание 2. Анализ автозагрузки</h3>
+                        <p>Открой Диспетчер задач (<code>Ctrl+Shift+Esc</code>) → вкладка «Автозагрузка». Выпиши 5 программ из автозагрузки и определи, какие из них можно отключить без ущерба для работы.</p>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Программа</th>
+                                        <th>Влияние на запуск</th>
+                                        <th>Можно отключить?</th>
+                                        <th>Обоснование</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td></td><td></td><td></td><td></td></tr>
+                                    <tr><td></td><td></td><td></td><td></td></tr>
+                                    <tr><td></td><td></td><td></td><td></td></tr>
+                                    <tr><td></td><td></td><td></td><td></td></tr>
+                                    <tr><td></td><td></td><td></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="result">
+                        <h2>Результат занятия</h2>
+                        <ul>
+                            <li>Знаю 7 инструментов анализа базового ПО Windows</li>
+                            <li>Умею собирать подробные сведения о системе</li>
+                            <li>Понимаю, как анализировать автозагрузку и службы</li>
+                            <li>Могу выявить проблемы в работе базового ПО</li>
+                        </ul>
+
+                        <h3>Домашнее задание</h3>
+                        <p>Проведи анализ базового ПО на домашнем компьютере (или в компьютерном классе). Подготовь краткий отчёт (1 страница), в котором укажи: версию ОС, количество установленных программ, 3 программы в автозагрузке, которые можно отключить, и рекомендации по оптимизации работы системы.</p>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-13.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ 13. Анализ прикладного программного обеспечения</span>
+                </a>
+                <a href="pz-15.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ 15. Освоение программ организации конференцсвязи</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>
