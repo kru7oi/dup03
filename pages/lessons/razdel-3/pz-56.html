@@ -157,4 +157,165 @@
                         </div>
                         <div class="warn-box">
                             <h6>Важно</h6>
-                            <p>В SQL Server первичный ключ обычно создаётся через <code>PRIMARY KEY</code> при
+                            <p>В SQL Server первичный ключ обычно создаётся через <code>PRIMARY KEY</code> при создании таблицы. Внешний ключ — через <code>FOREIGN KEY ... REFERENCES</code>. Без ключей связь между таблицами невозможна.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="properties">
+                        <h2>Свойства полей</h2>
+                        <p>Помимо типа данных, каждое поле имеет свойства, которые помогают обеспечивать качество и целостность данных:</p>
+                        <ul>
+                            <li><strong>NOT NULL</strong> — поле обязательно для заполнения;</li>
+                            <li><strong>NULL</strong> — поле может быть пустым;</li>
+                            <li><strong>DEFAULT</strong> — значение по умолчанию;</li>
+                            <li><strong>IDENTITY(1,1)</strong> — автоинкремент (аналог счётчика в Access);</li>
+                            <li><strong>CHECK</strong> — условие на значение (например, только 1, 2, 3);</li>
+                            <li><strong>UNIQUE</strong> — значение должно быть уникальным;</li>
+                            <li><strong>PRIMARY KEY</strong> — первичный ключ.</li>
+                        </ul>
+                        <div class="info-box">
+                            <h6>Профессиональный совет</h6>
+                            <p>Задайте для поля <code>ДатаПроверки</code> тип <code>DATE</code> и <code>NOT NULL</code>. Это снизит риск ошибок: пользователь не сможет ввести дату в неправильном формате, а база будет корректно сортировать записи по дате.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практическая работа</h2>
+                        <p><strong>Цель работы:</strong> для заданных таблиц определить структуру и типы данных, обосновать выбор, а затем создать структуру в MS SQL Server.</p>
+                        <p><strong>Что нужно сделать.</strong> Определите структуру для двух таблиц — «Гидранты» и «Инциденты» — и создайте их в SQL Server.</p>
+                        <div class="info-box">
+                            <h6>Постановка задачи</h6>
+                            <p>Подразделению нужна БД для учёта гидрантов и инцидентов с ними: проверка гидрантов, отсутствие воды, повреждение люка. Для каждой таблицы определите: перечень полей, тип данных, размер, ключ.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="task">
+                        <h2>Задание</h2>
+                        <ol>
+                            <li>Определите структуру таблицы «Гидранты»:
+                                <ul>
+                                    <li>какие поля нужны (минимум: код гидранта, адрес, тип, дата последней проверки, состояние);</li>
+                                    <li>тип данных и размер каждого поля;</li>
+                                    <li>ключевое поле;</li>
+                                    <li>дополнительные свойства (<code>NOT NULL</code>, <code>CHECK</code>, <code>DEFAULT</code>).</li>
+                                </ul>
+                            </li>
+                            <li>Определите структуру таблицы «Инциденты»:
+                                <ul>
+                                    <li>какие поля нужны (минимум: код инцидента, код гидранта, дата, описание, статус);</li>
+                                    <li>тип данных и размер каждого поля;</li>
+                                    <li>ключевое поле;</li>
+                                    <li>связь с таблицей «Гидранты».</li>
+                                </ul>
+                            </li>
+                            <li>Заполните таблицу «Структура таблицы» в тетради или в файле .docx:
+                                <ul>
+                                    <li>имя поля;</li>
+                                    <li>тип данных;</li>
+                                    <li>размер;</li>
+                                    <li>обоснование выбора.</li>
+                                </ul>
+                            </li>
+                            <li>Создайте обе таблицы в SQL Server через SSMS или SQL-запросы с заданными типами данных и свойствами.</li>
+                            <li>Установите связь между таблицами по полю <code>КодГидранта</code> через <code>FOREIGN KEY</code>.</li>
+                            <li>Проверьте, что структура сохранена корректно (через <code>sp_help</code> или <code>INFORMATION_SCHEMA.COLUMNS</code>) [citation:10][citation:14].</li>
+                            <li>Сохраните файл базы данных и покажите преподавателю.</li>
+                        </ol>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Поле</th>
+                                        <th>Тип данных</th>
+                                        <th>Размер</th>
+                                        <th>Обоснование</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>КодГидранта</strong></td><td>INT IDENTITY(1,1)</td><td>4 байта</td><td>Уникальный номер, автоматически увеличивается</td></tr>
+                                    <tr><td><strong>Адрес</strong></td><td>NVARCHAR</td><td>200</td><td>Адрес длинный, до 200 символов, Unicode</td></tr>
+                                    <tr><td><strong>Тип</strong></td><td>NVARCHAR</td><td>30</td><td>Значения: «подземный», «надземный»</td></tr>
+                                    <tr><td><strong>ДатаПроверки</strong></td><td>DATE</td><td>3 байта</td><td>Хранит дату, нужна сортировка по дате</td></tr>
+                                    <tr><td><strong>Состояние</strong></td><td>NVARCHAR</td><td>30</td><td>«исправен», «требует ремонта», «неисправен»</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>В графе «Обоснование» нельзя писать «потому что удобно». Нужно указать конкретный признак: что хранится, как используется, почему именно этот тип и размер. Например: «Адрес — NVARCHAR(200), потому что адрес может содержать до 200 символов и включает кириллицу».</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="criteria">
+                        <h2>Критерии оценки</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Оценка</th>
+                                        <th>Критерии</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>5</strong></td><td>Структура обеих таблиц определена, типы данных выбраны и обоснованы, ключи заданы, связь установлена, таблицы созданы в SQL Server.</td></tr>
+                                    <tr><td><strong>4</strong></td><td>Структура определена, но есть 1–2 недочёта в типах или размерах полей, либо не задано одно свойство.</td></tr>
+                                    <tr><td><strong>3</strong></td><td>Структура определена частично, типы данных выбраны не для всех полей, либо не создана одна из таблиц.</td></tr>
+                                    <tr><td><strong>2</strong></td><td>Структура не определена, типы данных выбраны необоснованно, таблицы не созданы.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="questions">
+                        <h2>Вопросы для самопроверки</h2>
+                        <ul>
+                            <li>Что такое структура таблицы?</li>
+                            <li>Какие типы данных есть в SQL Server?</li>
+                            <li>Когда используется тип <code>INT IDENTITY</code>?</li>
+                            <li>Зачем нужно ключевое поле?</li>
+                            <li>Что такое <code>NOT NULL</code> и <code>CHECK</code>?</li>
+                            <li>Почему нельзя хранить дату в поле <code>NVARCHAR</code>?</li>
+                        </ul>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <p>Определите структуру таблицы «Личный состав пожарной части»: перечень полей, тип данных, размер, ключ, свойства. Оформите в виде таблицы. Обоснуйте выбор типа данных для каждого поля.</p>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-55.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ №55. Составление базы данных в СУБД «Access»</span>
+                </a>
+                <a href="pz-57.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ №57. Отработка навыков поиска и фильтрации информации в СУБД «Access»</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>
