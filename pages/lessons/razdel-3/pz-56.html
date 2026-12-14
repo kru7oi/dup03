@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ПЗ №56 · Проведение определения структуры и типа данных · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-3.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-flask-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-3.html">Раздел 3</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 3.2</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>ПЗ №56</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#8a9a5b">
+                    <i class="ri-flask-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Проведение определения структуры и типа данных</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 3.2</span>
+                        <span>Практическое занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.01, ОК.02, ОК.04 · ДПК.3.1 · ПР.01–07</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#goal">Цель занятия</a>
+                        <a href="#structure">Структура таблицы</a>
+                        <a href="#types">Типы данных в Access</a>
+                        <a href="#keys">Ключевые поля</a>
+                        <a href="#properties">Свойства полей</a>
+                        <a href="#practice">Практическая работа</a>
+                        <a href="#task">Задание</a>
+                        <a href="#criteria">Критерии оценки</a>
+                        <a href="#questions">Вопросы для самопроверки</a>
+                        <a href="#hw">Домашнее задание</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="goal">
+                        <h2>Цель занятия</h2>
+                        <p><strong>Цель:</strong> научиться определять структуру таблиц базы данных и правильно подбирать типы данных для полей, а также задавать ключевые поля и свойства.</p>
+                        <div class="info-box">
+                            <h6>Формируемые компетенции:</h6>
+                            <ul>
+                                <li><b>ОК.01</b> — выбирать способы решения профессиональных задач;</li>
+                                <li><b>ОК.02</b> — использовать современные средства работы с информацией;</li>
+                                <li><b>ОК.04</b> — эффективно взаимодействовать в коллективе;</li>
+                                <li><b>ДПК.3.1</b> — работать с программным обеспечением и системами, применяемыми в ПС;</li>
+                                <li><b>ПР.01–07</b> — владеть понятиями «база данных», «структура данных», «тип данных», создавать структурированные документы.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="structure">
+                        <h2>Структура таблицы</h2>
+                        <p>Таблица базы данных состоит из <strong>полей</strong> (столбцов) и <strong>записей</strong> (строк). Структура таблицы — это перечень полей с указанием их типа, размера, ключа и свойств.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Элемент</th>
+                                        <th>Что это</th>
+                                        <th>Пример</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>Поле</strong></td><td>Столбец таблицы, хранит один показатель</td><td><code>Наименование</code>, <code>Адрес</code>, <code>ДатаПроверки</code></td></tr>
+                                    <tr><td><strong>Запись</strong></td><td>Строка таблицы, описывает один объект</td><td>Запись о школе № 15</td></tr>
+                                    <tr><td><strong>Тип данных</strong></td><td>Категория значений поля</td><td>Текстовый, числовый, дата/время</td></tr>
+                                    <tr><td><strong>Размер поля</strong></td><td>Максимальная длина значения</td><td>Текстовый — 100 символов</td></tr>
+                                    <tr><td><strong>Ключевое поле</strong></td><td>Поле, однозначно определяющее запись</td><td><code>КодОбъекта</code> — счётчик</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="types">
+                        <h2>Типы данных в Access</h2>
+                        <p>От правильного выбора типа данных зависит, как БД будет хранить, сортировать и обрабатывать значения.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Тип данных</th>
+                                        <th>Что хранит</th>
+                                        <th>Пример применения</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>Текстовый</strong></td><td>Строки до 255 символов</td><td>Наименование объекта, адрес, ФИО</td></tr>
+                                    <tr><td><strong>Поле MEMO</strong></td><td>Длинный текст до 65 536 символов</td><td>Описание нарушений, примечания</td></tr>
+                                    <tr><td><strong>Числовый</strong></td><td>Целые и дробные числа</td><td>Количество этажей, площадь, код связи</td></tr>
+                                    <tr><td><strong>Дата и время</strong></td><td>Даты и время</td><td>Дата проверки, дата выдачи предписания</td></tr>
+                                    <tr><td><strong>Денежный</strong></td><td>Суммы в валюте</td><td>Размер штрафа, стоимость работ</td></tr>
+                                    <tr><td><strong>Счётчик</strong></td><td>Автоматически увеличивающийся номер</td><td>Код объекта, код проверки</td></tr>
+                                    <tr><td><strong>Логический</strong></td><td>Да / Нет</td><td>Устранено ли нарушение</td></tr>
+                                    <tr><td><strong>Гиперссылка</strong></td><td>Ссылка на файл или сайт</td><td>Ссылка на электронный акт проверки</td></tr>
+                                    <tr><td><strong>Вложение</strong></td><td>Файлы (фото, документы)</td><td>Фотографии нарушений</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="info-box">
+                            <h6>Как выбирать тип данных</h6>
+                            <p>Задайте вопрос: «Что будет храниться в поле?» Если текст — текстовый; если число, с которым будут считаться, — числовый; если дата — «Дата и время»; если уникальный номер — «Счётчик». Не выбирайте «Числовый» для дат и «Текстовый» для чисел, с которыми будут считаться — это приведёт к ошибкам.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="keys">
+                        <h2>Ключевые поля</h2>
+                        <p><strong>Ключевое поле</strong> — это поле, значение которого уникально для каждой записи. Оно используется для связи таблиц и однозначной идентификации записей.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Вид ключа</th>
+                                        <th>Описание</th>
+                                        <th>Пример</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>Первичный ключ</strong></td><td>Одно поле, однозначно определяющее запись</td><td><code>КодОбъекта</code> — счётчик</td></tr>
+                                    <tr><td><strong>Составной ключ</strong></td><td>Несколько полей, совместно уникальных</td><td><code>КодОбъекта</code> + <code>ДатаПроверки</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>В Access каждая таблица должна иметь ключевое поле. Если ключ не задан, Access может предупредить при сохранении. Ключ можно задать для одного поля или для нескольких (составной ключ).</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="properties">
+                        <h2>Свойства полей</h2>
+                        <p>Помимо типа данных, каждое поле имеет свойства, которые помогают обеспечивать качество и целостность данных:</p>
+                        <ul>
+                            <li><strong>Размер поля</strong> — максимальная длина значения;</li>
+                            <li><strong>Формат поля</strong> — как отображать значение (например, дата в формате ДД.ММ.ГГГГ);</li>
+                            <li><strong>Маска ввода</strong> — шаблон для ввода (например, телефон, дата);</li>
+                            <li><strong>Условие на значение</strong> — допустимые значения (например, только 1, 2, 3);</li>
+                            <li><strong>Обязательное поле</strong> — должно ли поле быть заполнено;</li>
+                            <li><strong>Индексированное поле</strong> — ускоряет поиск и сортировку по полю;</li>
+                            <li><strong>Сообщение об ошибке</strong> — текст, который появится при вводе неверного значения.</li>
+                        </ul>
+                        <div class="info-box">
+                            <h6>Профессиональный совет</h6>
+                            <p>Задайте для поля «ДатаПроверки» маску ввода или формат даты. Это снизит риск ошибок: пользователь не сможет ввести дату в неправильном формате, а база будет корректно сортировать записи по дате.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практическая работа</h2>
+                        <p><strong>Цель работы:</strong> для заданных таблиц определить структуру и типы данных, обосновать выбор, а затем создать структуру в Access.</p>
+                        <p><strong>Что нужно сделать.</strong> Определите структуру для двух таблиц — «Гидранты» и «Инциденты» — и создайте их в Access.</p>
+                        <div class="info-box">
+                            <h6>Постановка задачи</h6>
+                            <p>Подразделению нужна БД для учёта гидрантов и инцидентов с ними: проверка гидрантов, отсутствие воды, повреждение люка. Для каждой таблицы определите: перечень полей, тип данных, размер, ключ.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="task">
+                        <h2>Задание</h2>
+                        <ol>
+                            <li>Определите структуру таблицы «Гидранты»:
+                                <ul>
+                                    <li>какие поля нужны (минимум: код гидранта, адрес, тип, дата последней проверки, состояние);</li>
+                                    <li>тип данных и размер каждого поля;</li>
+                                    <li>ключевое поле;</li>
+                                    <li>дополнительные свойства (обязательное, индексированное, условие на значение).</li>
+                                </ul>
+                            </li>
+                            <li>Определите структуру таблицы «Инциденты»:
+                                <ul>
+                                    <li>какие поля нужны (минимум: код инцидента, код гидранта, дата, описание, статус);</li>
+                                    <li>тип данных и размер каждого поля;</li>
+                                    <li>ключевое поле;</li>
+                                    <li>связь с таблицей «Гидранты».</li>
+                                </ul>
+                            </li>
+                            <li>Заполните таблицу «Структура таблицы» в тетради или в файле .docx:
+                                <ul>
+                                    <li>имя поля;</li>
+                                    <li>тип данных;</li>
+                                    <li>размер;</li>
+                                    <li>обоснование выбора.</li>
+                                </ul>
+                            </li>
+                            <li>Создайте обе таблицы в Access в режиме конструктора с заданными типами данных и свойствами.</li>
+                            <li>Установите связь между таблицами по полю <code>КодГидранта</code>.</li>
+                            <li>Проверьте, что структура сохранена корректно.</li>
+                            <li>Сохраните файл <code>ФамилияИО_группа_ПЗ56.accdb</code> и покажите преподавателю.</li>
+                        </ol>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Поле</th>
+                                        <th>Тип данных</th>
+                                        <th>Размер</th>
+                                        <th>Обоснование</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>КодГидранта</strong></td><td>Счётчик</td><td>—</td><td>Уникальный номер, автоматически увеличивается</td></tr>
+                                    <tr><td><strong>Адрес</strong></td><td>Текстовый</td><td>200</td><td>Адрес длинный, до 200 символов</td></tr>
+                                    <tr><td><strong>Тип</strong></td><td>Текстовый</td><td>30</td><td>Значения: «подземный», «надземный»</td></tr>
+                                    <tr><td><strong>ДатаПроверки</strong></td><td>Дата и время</td><td>—</td><td>Хранит дату, нужна сортировка по дате</td></tr>
+                                    <tr><td><strong>Состояние</strong></td><td>Текстовый</td><td>30</td><td>«исправен», «требует ремонта», «неисправен»</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>В графе «Обоснование» нельзя писать «потому что удобно». Нужно указать конкретный признак: что хранится, как используется, почему именно этот тип и размер.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="criteria">
+                        <h2>Критерии оценки</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Оценка</th>
+                                        <th>Критерии</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>5</strong></td><td>Структура обеих таблиц определена, типы данных выбраны и обоснованы, ключи заданы, связь установлена, таблицы созданы в Access.</td></tr>
+                                    <tr><td><strong>4</strong></td><td>Структура определена, но есть 1–2 недочёта в типах или размерах полей, либо не задано одно свойство.</td></tr>
+                                    <tr><td><strong>3</strong></td><td>Структура определена частично, типы данных выбраны не для всех полей, либо не создана одна из таблиц.</td></tr>
+                                    <tr><td><strong>2</strong></td><td>Структура не определена, типы данных выбраны необоснованно, таблицы не созданы.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="questions">
+                        <h2>Вопросы для самопроверки</h2>
+                        <ul>
+                            <li>Что такое структура таблицы?</li>
+                            <li>Какие типы данных есть в Access?</li>
+                            <li>Когда используется тип «Счётчик»?</li>
+                            <li>Зачем нужно ключевое поле?</li>
+                            <li>Что такое маска ввода и условие на значение?</li>
+                            <li>Почему нельзя хранить дату в поле «Текстовый»?</li>
+                        </ul>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <p>Определите структуру таблицы «Личный состав пожарной части»: перечень полей, тип данных, размер, ключ, свойства. Оформите в виде таблицы. Обоснуйте выбор типа данных для каждого поля.</p>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-55.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ №55. Составление базы данных в СУБД «Access»</span>
+                </a>
+                <a href="pz-57.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ №57. Отработка навыков поиска и фильтрации информации в СУБД «Access»</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>
