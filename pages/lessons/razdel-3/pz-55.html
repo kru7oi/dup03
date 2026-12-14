@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ПЗ №55 · Составление базы данных в СУБД «Access» · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-3.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-flask-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-3.html">Раздел 3</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 3.2</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>ПЗ №55</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#8a9a5b">
+                    <i class="ri-flask-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Составление базы данных в СУБД «Access»</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 3.2</span>
+                        <span>Практическое занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.01, ОК.02, ОК.04 · ДПК.3.1 · ПР.01–07</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#goal">Цель занятия</a>
+                        <a href="#concept">База данных и СУБД</a>
+                        <a href="#access">Access: общий вид</a>
+                        <a href="#steps">Порядок создания БД</a>
+                        <a href="#profession">Применение в пожарной охране</a>
+                        <a href="#practice">Практическая работа</a>
+                        <a href="#task">Задание</a>
+                        <a href="#criteria">Критерии оценки</a>
+                        <a href="#questions">Вопросы для самопроверки</a>
+                        <a href="#hw">Домашнее задание</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="goal">
+                        <h2>Цель занятия</h2>
+                        <p><strong>Цель:</strong> освоить создание базы данных в СУБД Microsoft Access, научиться проектировать таблицы, задавать структуру полей и связывать таблицы для хранения служебной информации подразделения пожарной охраны.</p>
+                        <div class="info-box">
+                            <h6>Формируемые компетенции:</h6>
+                            <ul>
+                                <li><b>ОК.01</b> — выбирать способы решения профессиональных задач;</li>
+                                <li><b>ОК.02</b> — использовать современные средства работы с информацией;</li>
+                                <li><b>ОК.04</b> — эффективно взаимодействовать в коллективе;</li>
+                                <li><b>ДПК.3.1</b> — работать с программным обеспечением и системами, применяемыми в ПС;</li>
+                                <li><b>ПР.01–07</b> — владеть понятиями «информация», «система», «база данных», создавать структурированные документы и использовать реляционные базы данных.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="concept">
+                        <h2>База данных и СУБД</h2>
+                        <p><strong>База данных (БД)</strong> — это организованная совокупность структурированных данных, хранящихся на носителе и предназначенных для многоразового использования.</p>
+                        <p><strong>Система управления базами данных (СУБД)</strong> — это программное обеспечение, с помощью которого создают БД, наполняют их данными, ищут, изменяют и обрабатывают информацию.</p>
+                        <p>Основные объекты БД в Microsoft Access:</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Объект</th>
+                                        <th>Назначение</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>Таблица</strong></td><td>Хранит данные в виде строк (записей) и столбцов (полей)</td></tr>
+                                    <tr><td><strong>Запрос</strong></td><td>Выбирает, фильтрует и вычисляет данные по заданным условиям</td></tr>
+                                    <tr><td><strong>Форма</strong></td><td>Удобный экран для ввода и просмотра данных</td></tr>
+                                    <tr><td><strong>Отчёт</strong></td><td>Оформленный документ для печати или передачи</td></tr>
+                                    <tr><td><strong>Схема данных</strong></td><td>Связи между таблицами, обеспечивающие целостность данных</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="info-box">
+                            <h6>Ключевая идея</h6>
+                            <p>Данные в БД должны быть структурированы: каждая таблица описывает один тип объектов (например, «Объекты», «Проверки», «Инспекторы»), а связи между таблицами позволяют получать ответы на запросы без дублирования информации.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="access">
+                        <h2>Access: общий вид</h2>
+                        <p>Microsoft Access — реляционная СУБД, входящая в состав Microsoft Office. Её используют для создания небольших и средних баз данных на одном рабочем месте или в локальной сети.</p>
+                        <p>Структура окна Access:</p>
+                        <ul>
+                            <li><strong>Левая панель</strong> — список объектов БД: таблицы, запросы, формы, отчёты;</li>
+                            <li><strong>Лента команд</strong> — инструменты работы с выбранным объектом;</li>
+                            <li><strong>Рабочая область</strong> — открытый объект (таблица, форма, запрос);</li>
+                            <li><strong>Область навигации</strong> — переключение между объектами.</li>
+                        </ul>
+                        <div class="info-box">
+                            <h6>Что важно понимать</h6>
+                            <p>Access хранит все объекты в одном файле с расширением <code>.accdb</code>. Это удобно для переноса, но требует аккуратности: файл БД — это ценный документ, его нужно копировать и резервировать.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="steps">
+                        <h2>Порядок создания базы данных</h2>
+                        <ol>
+                            <li><strong>Определить назначение БД.</strong> Какие задачи она должна решать: учёт объектов, журнал проверок, учёт ПТВ.</li>
+                            <li><strong>Выделить сущности.</strong> Например: «Объекты», «Проверки», «Инспекторы», «Нарушения».</li>
+                            <li><strong>Для каждой сущности определить поля.</strong> Название поля, тип данных, размер, ключ.</li>
+                            <li><strong>Установить ключевое поле.</strong> Обычно это счётчик (автоматически уникальный номер) или уникальное значение.</li>
+                            <li><strong>Создать таблицы</strong> в Access в режиме конструктора или мастера.</li>
+                            <li><strong>Установить связи</strong> между таблицами через схему данных.</li>
+                            <li><strong>Наполнить таблицы данными</strong> и проверить связи.</li>
+                        </ol>
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>Нельзя создавать несколько таблиц с одинаковыми данными: например, дублировать адрес объекта в каждой проверке. Связи нужны именно для того, чтобы не дублировать информацию.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="profession">
+                        <h2>Применение в пожарной охране</h2>
+                        <p>В подразделениях пожарной охраны базы данных используют для:</p>
+                        <ul>
+                            <li>учёта объектов защиты и их противопожарного состояния;</li>
+                            <li>журнала проверок и выданных предписаний;</li>
+                            <li>учёта пожарно-технического вооружения (ПТВ);</li>
+                            <li>учёта личного состава и повышения квалификации;</li>
+                            <li>хранения статистики пожаров и их причин;</li>
+                            <li>реестра гидрантов и водоисточников.</li>
+                        </ul>
+                        <div class="info-box">
+                            <h6>Профессиональный смысл</h6>
+                            <p>Если база данных спроектирована правильно, специалист за секунды находит нужный объект, историю проверок и выявленные нарушения. Ошибка в структуре БД приводит к тому, что данные приходится искать вручную или они теряются.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практическая работа</h2>
+                        <p><strong>Цель работы:</strong> создать базу данных «Учёт объектов защиты» в Microsoft Access, состоящую из двух связанных таблиц, и наполнить её данными.</p>
+                        <p><strong>Что нужно сделать.</strong> Создайте файл <code>ФамилияИО_группа_ПЗ55.accdb</code> и выполните шаги.</p>
+                        <div class="info-box">
+                            <h6>Постановка задачи</h6>
+                            <p>Инспектору ГПН нужна база для учёта объектов защиты и проведённых проверок. В базе должно быть две таблицы: «Объекты» и «Проверки». Каждая проверка относится к одному объекту.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="task">
+                        <h2>Задание</h2>
+                        <ol>
+                            <li>Создайте в Access новую базу данных с именем <code>ФамилияИО_группа_ПЗ55.accdb</code>.</li>
+                            <li>Создайте таблицу «Объекты» в режиме конструктора со следующими полями:
+                                <ul>
+                                    <li><code>КодОбъекта</code> — счётчик, ключевое поле;</li>
+                                    <li><code>Наименование</code> — текстовый, 100 символов;</li>
+                                    <li><code>Адрес</code> — текстовый, 200 символов;</li>
+                                    <li><code>КатегорияРиска</code> — текстовый, 20 символов;</li>
+                                    <li><code>Ответственный</code> — текстовый, 100 символов.</li>
+                                </ul>
+                            </li>
+                            <li>Создайте таблицу «Проверки» со следующими полями:
+                                <ul>
+                                    <li><code>КодПроверки</code> — счётчик, ключевое поле;</li>
+                                    <li><code>КодОбъекта</code> — числовый, ключ связи с таблицей «Объекты»;</li>
+                                    <li><code>ДатаПроверки</code> — дата/время;</li>
+                                    <li><code>Инспектор</code> — текстовый, 100 символов;</li>
+                                    <li><code>ВыявленныеНарушения</code> — текстовый, 255 символов;</li>
+                                    <li><code>Статус</code> — текстовый, 30 символов.</li>
+                                </ul>
+                            </li>
+                            <li>Установите связь между таблицами по полю <code>КодОбъекта</code> в окне «Схема данных».</li>
+                            <li>Заполните таблицу «Объекты» 5 записями (школа, больница, ТЦ, склад, жилой дом).</li>
+                            <li>Заполните таблицу «Проверки» 7 записями, указав для каждой проверки объект.</li>
+                            <li>Проверьте, что все записи отображаются корректно.</li>
+                            <li>Сохраните файл и покажите преподавателю.</li>
+                        </ol>
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>Не заполняйте поле <code>КодОбъекта</code> в таблице «Проверки» вручную без проверки: оно должно соответствовать коду объекта из таблицы «Объекты». Если ввести несуществующий код, связь нарушится.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="criteria">
+                        <h2>Критерии оценки</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Оценка</th>
+                                        <th>Критерии</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>5</strong></td><td>База данных создана, обе таблицы заполнены, связь установлена, данные не дублируются, файл назван правильно.</td></tr>
+                                    <tr><td><strong>4</strong></td><td>База создана, таблицы заполнены, но есть 1–2 недочёта: не установлена связь или в одной из таблиц не все записи.</td></tr>
+                                    <tr><td><strong>3</strong></td><td>База создана, но одна из таблиц пуста или связь не установлена.</td></tr>
+                                    <tr><td><strong>2</strong></td><td>База не создана или не соответствует заданию.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="questions">
+                        <h2>Вопросы для самопроверки</h2>
+                        <ul>
+                            <li>Что такое база данных и чем она отличается от СУБД?</li>
+                            <li>Какие основные объекты БД есть в Microsoft Access?</li>
+                            <li>Зачем нужны связи между таблицами?</li>
+                            <li>Что такое ключевое поле?</li>
+                            <li>Почему нельзя дублировать данные в нескольких таблицах?</li>
+                            <li>Для каких задач пожарной охраны можно использовать Access?</li>
+                        </ul>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <p>Продумайте структуру базы данных «Учёт ПТВ пожарной части»: какие таблицы нужны, какие поля в каждой, какие связи. Оформите в тетради в виде таблицы.</p>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-54.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ №54. Отработка навыка поиска информации в автоматизированных поисковых системах</span>
+                </a>
+                <a href="pz-56.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ №56. Проведение определения структуры и типа данных</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>
