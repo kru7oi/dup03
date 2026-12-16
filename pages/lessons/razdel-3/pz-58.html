@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ПЗ №58 · Отработка навыков сортировки информации в СУБД «Access» · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-3.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-flask-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-3.html">Раздел 3</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 3.2</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>ПЗ №58</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#8a9a5b">
+                    <i class="ri-flask-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Отработка навыков сортировки информации в СУБД «Access»</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 3.2</span>
+                        <span>Практическое занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.01, ОК.02, ОК.04 · ДПК.3.1 · ПР.01–07</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#goal">Цель занятия</a>
+                        <a href="#database">База данных занятия</a>
+                        <a href="#orderby">Сортировка: ORDER BY</a>
+                        <a href="#ascdesc">ASC и DESC</a>
+                        <a href="#multiple">Сортировка по нескольким полям</a>
+                        <a href="#alias">Псевдоним и выражение</a>
+                        <a href="#practice">Практическая работа</a>
+                        <a href="#task">Задание</a>
+                        <a href="#criteria">Критерии оценки</a>
+                        <a href="#questions">Вопросы для самопроверки</a>
+                        <a href="#hw">Домашнее задание</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="goal">
+                        <h2>Цель занятия</h2>
+                        <p><strong>Цель:</strong> освоить сортировку данных в MS SQL Server с помощью оператора <code>ORDER BY</code>, научиться сортировать по одному и нескольким полям, в ascending и descending порядке.</p>
+                        <div class="info-box">
+                            <h6>Формируемые компетенции:</h6>
+                            <ul>
+                                <li><b>ОК.01</b> — выбирать способы решения профессиональных задач;</li>
+                                <li><b>ОК.02</b> — использовать современные средства работы с информацией;</li>
+                                <li><b>ОК.04</b> — эффективно взаимодействовать в коллективе;</li>
+                                <li><b>ДПК.3.1</b> — работать с программным обеспечением и системами, применяемыми в ПС;</li>
+                                <li><b>ПР.01–07</b> — владеть понятиями «база данных», «запрос», создавать структурированные документы и использовать реляционные базы данных.</li>
+                            </ul>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Среда выполнения</h6>
+                            <p>Название занятия в КТП привязано к Access. В учебной аудитории используется <strong>MS SQL Server</strong> (SSMS + T-SQL). Принципы сортировки одинаковы: в Access — через «Сортировка» в конструкторе запросов, в SQL Server — через оператор <code>ORDER BY</code> в конце запроса.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="database">
+                        <h2>База данных занятия</h2>
+                        <p>Все запросы этого занятия выполняются на учебной базе данных <strong>«ПожарнаяОхрана»</strong>, которая была создана на предыдущем занятии <strong>ПЗ №57</strong>.</p>
+                        <div class="info-box">
+                            <h6>Проверьте, что база готова</h6>
+                            <p>В SSMS в списке баз данных должна быть <code>ПожарнаяОхрана</code>. В ней — таблицы «ПожарныеЧасти», «Объекты», «Инспекторы», «Проверки», «Нарушения», «Гидранты».</p>
+                            <p>Чтобы переключиться на эту базу, выполните в начале запроса:</p>
+                            <p><code>USE [ПожарнаяОхрана];</code></p>
+                            <p>Или выберите её в выпадающем списке баз данных в верхней панели SSMS.</p>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Если базы ещё нет</h6>
+                            <p>Вернитесь к ПЗ №57 и выполните скрипт из раздела «Скрипт базы данных». Скрипт создаёт базу «ПожарнаяОхрана» со всеми таблицами и данными. После этого можно возвращаться к этому занятию.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="orderby">
+                        <h2>Сортировка: ORDER BY</h2>
+                        <p><strong>Сортировка</strong> — это упорядочивание строк результата по значениям одного или нескольких столбцов. В SQL Server сортировка выполняется оператором <code>ORDER BY</code>, который ставится в конце запроса <code>SELECT</code>.</p>
+                        <div class="info-box">
+                            <h6>Синтаксис</h6>
+                            <p><code>SELECT поля FROM таблица ORDER BY поле [ASC | DESC];</code></p>
+                            <p>Без <code>ORDER BY</code> порядок строк в результате не гарантируется. Если нужен стабильный порядок — <code>ORDER BY</code> обязателен.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="ascdesc">
+                        <h2>ASC и DESC</h2>
+                        <p>Оператор <code>ORDER BY</code> поддерживает два направления сортировки:</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Ключевое слово</th>
+                                        <th>Значение</th>
+                                        <th>Пример</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>ASC</code></td><td>По возрастанию (от меньшего к большему) — <strong>по умолчанию</strong></td><td><code>ORDER BY ДатаПроверки ASC</code></td></tr>
+                                    <tr><td><code>DESC</code></td><td>По убыванию (от большего к меньшему)</td><td><code>ORDER BY ДатаПроверки DESC</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="info-box">
+                            <h6>Что считается «меньшим»</h6>
+                            <p>Для чисел — от меньшего к большему. Для строк — в алфавитном порядке (с учётом параметров сортировки). Для дат — от более ранней к более поздней. <code>NULL</code> считается наименьшим значением.</p>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Запрос</th>
+                                        <th>Что делает</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>SELECT * FROM Объекты ORDER BY Наименование;</code></td><td>Сортирует объекты по наименованию по возрастанию (А→Я)</td></tr>
+                                    <tr><td><code>SELECT * FROM Объекты ORDER BY Наименование DESC;</code></td><td>Сортирует объекты по наименованию по убыванию (Я→А)</td></tr>
+                                    <tr><td><code>SELECT * FROM Проверки ORDER BY ДатаПроверки DESC;</code></td><td>Сортирует проверки от новых к старым</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="multiple">
+                        <h2>Сортировка по нескольким полям</h2>
+                        <p>В <code>ORDER BY</code> можно указать несколько полей через запятую. Сначала сортировка идёт по первому полю, затем внутри одинаковых значений — по второму, и так далее.</p>
+                        <div class="info-box">
+                            <h6>Синтаксис</h6>
+                            <p><code>SELECT поля FROM таблица ORDER BY поле1 ASC, поле2 DESC;</code></p>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Запрос</th>
+                                        <th>Что делает</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>SELECT * FROM Объекты ORDER BY КатегорияРиска, Наименование;</code></td><td>Сначала по категории риска, внутри категории — по наименованию</td></tr>
+                                    <tr><td><code>SELECT * FROM Проверки ORDER BY ДатаПроверки DESC, Статус;</code></td><td>Сначала от новых проверок к старым, внутри даты — по статусу</td></tr>
+                                    <tr><td><code>SELECT * FROM Объекты ORDER BY КатегорияРиска DESC, Адрес ASC;</code></td><td>Сначала по категории риска (Высокая → Низкая), внутри — по адресу (А→Я)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Порядок полей в ORDER BY важен</h6>
+                            <p>Если указать <code>ORDER BY ДатаПроверки, Инспектор</code> — сначала сортировка по дате, потом по инспектору. Если поменять местами — результат будет другим.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="alias">
+                        <h2>Сортировка по псевдониму и выражению</h2>
+                        <p>В <code>ORDER BY</code> можно ссылаться на псевдоним столбца (alias), заданный в <code>SELECT</code>, а также сортировать по выражению.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Запрос</th>
+                                        <th>Что делает</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>SELECT Наименование AS Объект, Адрес FROM Объекты ORDER BY Объект;</code></td><td>Сортирует по псевдониму <code>Объект</code></td></tr>
+                                    <tr><td><code>SELECT Инспектор, COUNT(*) AS Количество FROM Проверки GROUP BY Инспектор ORDER BY Количество DESC;</code></td><td>Сортирует по количеству проверок (от большего к меньшему)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="info-box">
+                            <h6>Совет</h6>
+                            <p>Не используйте в <code>ORDER BY</code> номер столбца из <code>SELECT</code> (например, <code>ORDER BY 2</code>). Это работает, но затрудняет чтение и может сломаться при изменении списка столбцов.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практическая работа</h2>
+                        <p><strong>Цель работы:</strong> отработать навыки сортировки данных в MS SQL Server на учебной базе «ПожарнаяОхрана».</p>
+                        <p><strong>Что нужно сделать.</strong> Убедитесь, что база «ПожарнаяОхрана» создана (она создаётся на ПЗ №57). Затем выполните серию запросов с <code>ORDER BY</code>.</p>
+                        <div class="info-box">
+                            <h6>Напоминание</h6>
+                            <p>База «ПожарнаяОхрана» и все её таблицы создаются скриптом из ПЗ №57. Если вы выполняли его на прошлом занятии — база уже готова, переходите сразу к запросам. Если нет — вернитесь к ПЗ №57, раздел «Скрипт базы данных».</p>
+                        </div>
+                        <div class="info-box">
+                            <h6>Как переключиться на базу</h6>
+                            <p>В начале запроса выполните: <code>USE [ПожарнаяОхрана];</code> — или выберите базу в выпадающем списке в верхней панели SSMS.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="task">
+                        <h2>Задание</h2>
+                        <p>Используйте базу данных <code>ПожарнаяОхрана</code>, созданную на ПЗ №57.</p>
+                        <ol>
+                            <li>Выведите все объекты, отсортированные по наименованию по возрастанию.</li>
+                            <li>Выведите все объекты, отсортированные по наименованию по убыванию.</li>
+                            <li>Выведите все проверки, отсортированные по дате: от новых к старым.</li>
+                            <li>Выведите все проверки, отсортированные по дате: от старых к новым.</li>
+                            <li>Выведите все объекты, отсортированные по категории риска, а внутри категории — по наименованию.</li>
+                            <li>Выведите все проверки, отсортированные по статусу (А→Я), а внутри статуса — по дате (от новых к старым).</li>
+                            <li>Выведите все объекты, отсортированные по адресу (А→Я).</li>
+                            <li>Выведите количество проверок по каждому статусу, отсортировав по количеству (от большего к меньшему).</li>
+                            <li>Выведите все проверки со статусом «Не устранено», отсортированные по дате (от старых к новым).</li>
+                            <li>Выведите все объекты с категорией риска «Высокая» или «Средняя», отсортированные по категории (Высокая → Средняя), а внутри — по наименованию.</li>
+                        </ol>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Запрос</th>
+                                        <th>Результат (кратко)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td><code>SELECT * FROM Объекты ORDER BY Наименование;</code></td><td></td></tr>
+                                    <tr><td>2</td><td><code>SELECT * FROM Объекты ORDER BY Наименование DESC;</code></td><td></td></tr>
+                                    <tr><td>3</td><td><code>SELECT * FROM Проверки ORDER BY ДатаПроверки DESC;</code></td><td></td></tr>
+                                    <tr><td>4</td><td><code>SELECT * FROM Проверки ORDER BY ДатаПроверки ASC;</code></td><td></td></tr>
+                                    <tr><td>5</td><td><code>SELECT * FROM Объекты ORDER BY КатегорияРиска, Наименование;</code></td><td></td></tr>
+                                    <tr><td>6</td><td><code>SELECT * FROM Проверки ORDER BY Статус ASC, ДатаПроверки DESC;</code></td><td></td></tr>
+                                    <tr><td>7</td><td><code>SELECT * FROM Объекты ORDER BY Адрес;</code></td><td></td></tr>
+                                    <tr><td>8</td><td><code>SELECT Статус, COUNT(*) AS Количество FROM Проверки GROUP BY Статус ORDER BY Количество DESC;</code></td><td></td></tr>
+                                    <tr><td>9</td><td><code>SELECT * FROM Проверки WHERE Статус = N'Не устранено' ORDER BY ДатаПроверки ASC;</code></td><td></td></tr>
+                                    <tr><td>10</td><td><code>SELECT * FROM Объекты WHERE КатегорияРиска IN (N'Высокая', N'Средняя') ORDER BY КатегорияРиска, Наименование;</code></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>В графе «Результат» запишите, в каком порядке идут строки и совпадает ли он с ожидаемым. Если порядок не совпадает — проверьте, не пропущен ли <code>ORDER BY</code> или не перепутаны ли <code>ASC</code>/<code>DESC</code>.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="criteria">
+                        <h2>Критерии оценки</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Оценка</th>
+                                        <th>Критерии</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>5</strong></td><td>Все 10 запросов выполнены, сортировка корректна, результаты зафиксированы.</td></tr>
+                                    <tr><td><strong>4</strong></td><td>Выполнено 8–9 запросов, есть 1–2 незначительные ошибки в сортировке.</td></tr>
+                                    <tr><td><strong>3</strong></td><td>Выполнено 6–7 запросов, сортировка по нескольким полям вызывает затруднения.</td></tr>
+                                    <tr><td><strong>2</strong></td><td>Выполнено менее 6 запросов или запросы не работают.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="questions">
+                        <h2>Вопросы для самопроверки</h2>
+                        <ul>
+                            <li>Зачем нужен оператор <code>ORDER BY</code>?</li>
+                            <li>Что означает <code>ASC</code> и <code>DESC</code>?</li>
+                            <li>Что происходит, если не указать <code>ASC</code> или <code>DESC</code>?</li>
+                            <li>Как отсортировать по двум полям?</li>
+                            <li>Почему порядок полей в <code>ORDER BY</code> важен?</li>
+                            <li>Можно ли сортировать по псевдониму столбца?</li>
+                        </ul>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <p>Составьте 5 собственных запросов с <code>ORDER BY</code> к таблицам «Объекты», «Проверки» или «Инспекторы»: с одним полем, с двумя полями, с <code>ASC</code>, с <code>DESC</code>, с сортировкой по псевдониму. Запишите запросы и ожидаемый порядок строк.</p>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-57.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ №57. Отработка навыков поиска и фильтрации информации в СУБД «Access»</span>
+                </a>
+                <a href="pz-59.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ №59. Отработка навыков вычисления в СУБД «Access»</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+</body>
+</html>
