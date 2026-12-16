@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>ПЗ №57 · Отработка навыков поиска и фильтрации информации в СУБД «Access» · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/lesson.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../../razdel-3.html" class="back-btn" aria-label="Назад к разделу">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-flask-line title-icon"></i>
+            <span class="title-path">
+                <a href="../../../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <a href="../../razdel-3.html">Раздел 3</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Тема 3.2</span>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>ПЗ №57</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#8a9a5b">
+                    <i class="ri-flask-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Отработка навыков поиска и фильтрации информации в СУБД «Access»</h1>
+                    <div class="section-hero-meta">
+                        <span>Тема 3.2</span>
+                        <span>Практическое занятие</span>
+                        <span>1 ак. час</span>
+                        <span>ОК.01, ОК.02, ОК.04 · ДПК.3.1 · ПР.01–07</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-layout">
+                <aside class="lesson-aside">
+                    <nav class="toc" aria-label="Содержание занятия">
+                        <div class="toc-title">Содержание</div>
+                        <a href="#goal">Цель занятия</a>
+                        <a href="#filter">Фильтрация и поиск</a>
+                        <a href="#where">Оператор WHERE</a>
+                        <a href="#operators">Операторы сравнения</a>
+                        <a href="#like">Поиск по шаблону LIKE</a>
+                        <a href="#range">Диапазоны: BETWEEN, IN</a>
+                        <a href="#script">Скрипт базы данных</a>
+                        <a href="#practice">Практическая работа</a>
+                        <a href="#task">Задание</a>
+                        <a href="#criteria">Критерии оценки</a>
+                        <a href="#questions">Вопросы для самопроверки</a>
+                        <a href="#hw">Домашнее задание</a>
+                    </nav>
+                </aside>
+
+                <article class="lesson-main">
+
+                    <section class="lsec" id="goal">
+                        <h2>Цель занятия</h2>
+                        <p><strong>Цель:</strong> освоить поиск и фильтрацию данных в MS SQL Server с помощью оператора <code>WHERE</code>, операторов сравнения, логических операторов и поиска по шаблону.</p>
+                        <div class="info-box">
+                            <h6>Формируемые компетенции:</h6>
+                            <ul>
+                                <li><b>ОК.01</b> — выбирать способы решения профессиональных задач;</li>
+                                <li><b>ОК.02</b> — использовать современные средства работы с информацией;</li>
+                                <li><b>ОК.04</b> — эффективно взаимодействовать в коллективе;</li>
+                                <li><b>ДПК.3.1</b> — работать с программным обеспечением и системами, применяемыми в ПС;</li>
+                                <li><b>ПР.01–07</b> — владеть понятиями «база данных», «запрос», создавать структурированные документы и использовать реляционные базы данных.</li>
+                            </ul>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Среда выполнения</h6>
+                            <p>Название занятия в КТП привязано к Access. В учебной аудитории используется <strong>MS SQL Server</strong> (SSMS + T-SQL). Принципы фильтрации и поиска одинаковы: в Access — через конструктор запросов и «Фильтр», в SQL Server — через оператор <code>WHERE</code> в запросе.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="filter">
+                        <h2>Фильтрация и поиск</h2>
+                        <p><strong>Фильтрация</strong> — это отбор записей, соответствующих заданным условиям. <strong>Поиск</strong> — частный случай фильтрации: отбор записей, содержащих определённое значение или шаблон.</p>
+                        <p>В SQL Server фильтрация выполняется с помощью оператора <code>WHERE</code> в запросе <code>SELECT</code>. Без <code>WHERE</code> запрос вернёт все строки таблицы.</p>
+                        <div class="info-box">
+                            <h6>Синтаксис</h6>
+                            <p><code>SELECT поля FROM таблица WHERE условие;</code></p>
+                            <p>Условие — это логическое выражение, которое для каждой строки даёт «истина» или «ложь». Строки, для которых условие истинно, попадают в результат.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="where">
+                        <h2>Оператор WHERE</h2>
+                        <p>Оператор <code>WHERE</code> используется для отбора строк по условию. Он может применяться с одним или несколькими условиями, объединёнными логическими операторами.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Пример</th>
+                                        <th>Что делает</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>SELECT * FROM Объекты WHERE КатегорияРиска = N'Высокая';</code></td><td>Отбирает объекты с высокой категорией риска</td></tr>
+                                    <tr><td><code>SELECT * FROM Проверки WHERE ДатаПроверки &gt; '2026-01-01';</code></td><td>Отбирает проверки после 1 января 2026 года</td></tr>
+                                    <tr><td><code>SELECT * FROM Объекты WHERE Наименование LIKE N'%школа%';</code></td><td>Отбирает объекты, в названии которых есть слово «школа»</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="info-box">
+                            <h6>Важно</h6>
+                            <p>Строковые значения в SQL заключаются в <strong>одинарные кавычки</strong>: <code>'Высокая'</code>. Если в базе используются русские строки, перед кавычкой ставят префикс <code>N</code>: <code>N'Высокая'</code>. Это означает строку в Unicode.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="operators">
+                        <h2>Операторы сравнения и логические</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Оператор</th>
+                                        <th>Значение</th>
+                                        <th>Пример</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>=</code></td><td>Равно</td><td><code>КатегорияРиска = N'Высокая'</code></td></tr>
+                                    <tr><td><code>&lt;&gt;</code> или <code>!=</code></td><td>Не равно</td><td><code>Статус &lt;&gt; N'Устранено'</code></td></tr>
+                                    <tr><td><code>&gt;</code>, <code>&lt;</code></td><td>Больше, меньше</td><td><code>ДатаПроверки &gt; '2026-01-01'</code></td></tr>
+                                    <tr><td><code>&gt;=</code>, <code>&lt;=</code></td><td>Больше или равно, меньше или равно</td><td><code>Площадь &gt;= 1000</code></td></tr>
+                                    <tr><td><code>AND</code></td><td>Логическое «И» — оба условия истинны</td><td><code>КатегорияРиска = N'Высокая' AND Статус = N'Не устранено'</code></td></tr>
+                                    <tr><td><code>OR</code></td><td>Логическое «ИЛИ» — хотя бы одно условие истинно</td><td><code>КатегорияРиска = N'Высокая' OR КатегорияРиска = N'Средняя'</code></td></tr>
+                                    <tr><td><code>NOT</code></td><td>Логическое «НЕ» — отрицание условия</td><td><code>NOT Статус = N'Устранено'</code></td></tr>
+                                    <tr><td><code>IS NULL</code></td><td>Значение отсутствует</td><td><code>Ответственный IS NULL</code></td></tr>
+                                    <tr><td><code>IS NOT NULL</code></td><td>Значение присутствует</td><td><code>Ответственный IS NOT NULL</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Приоритет операторов</h6>
+                            <p><code>AND</code> имеет более высокий приоритет, чем <code>OR</code>. Если нужно изменить порядок, используйте скобки: <code>(КатегорияРиска = N'Высокая' OR КатегорияРиска = N'Средняя') AND Статус = N'Не устранено'</code>.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="like">
+                        <h2>Поиск по шаблону LIKE</h2>
+                        <p>Оператор <code>LIKE</code> используется для поиска строк, соответствующих шаблону. В шаблоне можно использовать специальные символы:</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Символ</th>
+                                        <th>Что означает</th>
+                                        <th>Пример</th>
+                                        <th>Что найдёт</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>%</code></td><td>Любая последовательность символов (включая пустую)</td><td><code>LIKE N'%школа%'</code></td><td>Все строки, содержащие «школа» в любом месте</td></tr>
+                                    <tr><td><code>_</code></td><td>Ровно один любой символ</td><td><code>LIKE N'ОП-_'</code></td><td>«ОП-5», «ОП-3», но не «ОП-10»</td></tr>
+                                    <tr><td><code>[ ]</code></td><td>Один символ из указанного набора</td><td><code>LIKE N'ОП-[0-9]'</code></td><td>«ОП-5», «ОП-3»</td></tr>
+                                    <tr><td><code>[^]</code></td><td>Один символ, не входящий в набор</td><td><code>LIKE N'ОП-[^0-9]'</code></td><td>«ОП-А», но не «ОП-5»</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="info-box">
+                            <h6>Примеры запросов</h6>
+                            <p><code>SELECT * FROM Объекты WHERE Наименование LIKE N'%школа%';</code> — все объекты, в названии которых есть «школа».</p>
+                            <p><code>SELECT * FROM Объекты WHERE Адрес LIKE N'%ул. Ленина%';</code> — все объекты на улице Ленина.</p>
+                            <p><code>SELECT * FROM Инспекторы WHERE Фамилия LIKE N'Иванов%';</code> — все инспекторы с фамилией на «Иванов».</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="range">
+                        <h2>Диапазоны: BETWEEN, IN</h2>
+                        <p>Для отбора значений из диапазона или списка используются операторы <code>BETWEEN</code> и <code>IN</code>.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Оператор</th>
+                                        <th>Синтаксис</th>
+                                        <th>Пример</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><code>BETWEEN</code></td><td><code>поле BETWEEN значение1 AND значение2</code></td><td><code>ДатаПроверки BETWEEN '2026-01-01' AND '2026-03-31'</code></td></tr>
+                                    <tr><td><code>IN</code></td><td><code>поле IN (значение1, значение2, ...)</code></td><td><code>КатегорияРиска IN (N'Высокая', N'Средняя')</code></td></tr>
+                                    <tr><td><code>NOT BETWEEN</code></td><td>Не в диапазоне</td><td><code>ДатаПроверки NOT BETWEEN '2026-01-01' AND '2026-03-31'</code></td></tr>
+                                    <tr><td><code>NOT IN</code></td><td>Не в списке</td><td><code>Статус NOT IN (N'Устранено', N'Закрыто')</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="info-box">
+                            <h6>BETWEEN включает границы</h6>
+                            <p><code>BETWEEN '2026-01-01' AND '2026-03-31'</code> включает и 1 января, и 31 марта. Если нужен диапазон без границ — используйте <code>&gt;</code> и <code>&lt;</code>.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="script">
+                        <h2>Скрипт базы данных</h2>
+                        <p>Перед выполнением практической работы создайте учебную базу данных. Скопируйте скрипт ниже и выполните его в SQL Server Management Studio (SSMS).</p>
+
+                        <div class="info-box">
+                            <h6>Как выполнить скрипт</h6>
+                            <p>1. Откройте SQL Server Management Studio и подключитесь к своему серверу.</p>
+                            <p>2. Нажмите «Создать запрос» (New Query).</p>
+                            <p>3. Вставьте скопированный скрипт в окно запроса.</p>
+                            <p>4. Нажмите «Выполнить» (F5).</p>
+                            <p>5. Убедитесь, что в списке баз данных появилась <code>ПожарнаяОхрана</code>, а в ней — таблицы «ПожарныеЧасти», «Объекты», «Инспекторы», «Проверки», «Нарушения», «Гидранты».</p>
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-hdr">
+                                <span>база_пожарная_охрана.sql</span>
+                                <button type="button" class="copy-btn" data-copy-target="sql-script-1" aria-label="Скопировать скрипт">
+                                    <i class="ri-file-copy-line"></i> Скопировать
+                                </button>
+                            </div>
+                            <pre id="sql-script-1"><code>/* ============================================================
+   ДУП.03 · Учебная база данных «Пожарная охрана»
+   СУБД: Microsoft SQL Server (T-SQL)
+   Назначение: практические занятия ПЗ №55–ПЗ №62
+   ============================================================ */
+
+IF DB_ID(N'ПожарнаяОхрана') IS NULL
+BEGIN
+    CREATE DATABASE [ПожарнаяОхрана];
+END
+GO
+
+USE [ПожарнаяОхрана];
+GO
+
+IF OBJECT_ID(N'Нарушения', N'U') IS NOT NULL DROP TABLE [Нарушения];
+IF OBJECT_ID(N'Проверки', N'U') IS NOT NULL DROP TABLE [Проверки];
+IF OBJECT_ID(N'Инспекторы', N'U') IS NOT NULL DROP TABLE [Инспекторы];
+IF OBJECT_ID(N'Объекты', N'U') IS NOT NULL DROP TABLE [Объекты];
+IF OBJECT_ID(N'ПожарныеЧасти', N'U') IS NOT NULL DROP TABLE [ПожарныеЧасти];
+IF OBJECT_ID(N'Гидранты', N'U') IS NOT NULL DROP TABLE [Гидранты];
+GO
+
+CREATE TABLE [ПожарныеЧасти] (
+    [КодЧасти]      INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [Название]      NVARCHAR(100) NOT NULL,
+    [Адрес]         NVARCHAR(200) NOT NULL,
+    [Район]         NVARCHAR(100) NOT NULL,
+    [Телефон]       NVARCHAR(20)  NULL,
+    [ЧислоЛичного]  INT           NULL
+);
+GO
+
+CREATE TABLE [Объекты] (
+    [КодОбъекта]        INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [Наименование]      NVARCHAR(150) NOT NULL,
+    [Адрес]             NVARCHAR(200) NOT NULL,
+    [ТипОбъекта]        NVARCHAR(50)  NOT NULL,
+    [КатегорияРиска]    NVARCHAR(20)  NOT NULL,
+    [Площадь]           INT           NULL,
+    [Этажность]         INT           NULL,
+    [Ответственный]     NVARCHAR(100) NULL,
+    [КодЧасти]          INT           NULL,
+    CONSTRAINT [FK_Объекты_Части] FOREIGN KEY ([КодЧасти])
+        REFERENCES [ПожарныеЧасти]([КодЧасти])
+);
+GO
+
+CREATE TABLE [Инспекторы] (
+    [КодИнспектора] INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [Фамилия]       NVARCHAR(50)  NOT NULL,
+    [Имя]           NVARCHAR(50)  NOT NULL,
+    [Отчество]      NVARCHAR(50)  NULL,
+    [Должность]     NVARCHAR(100) NOT NULL,
+    [Телефон]       NVARCHAR(20)  NULL,
+    [КодЧасти]      INT           NULL,
+    CONSTRAINT [FK_Инспекторы_Части] FOREIGN KEY ([КодЧасти])
+        REFERENCES [ПожарныеЧасти]([КодЧасти])
+);
+GO
+
+CREATE TABLE [Проверки] (
+    [КодПроверки]   INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [КодОбъекта]    INT           NOT NULL,
+    [КодИнспектора] INT           NOT NULL,
+    [ДатаПроверки]  DATE          NOT NULL,
+    [Статус]        NVARCHAR(30)  NOT NULL,
+    [Примечание]    NVARCHAR(255) NULL,
+    CONSTRAINT [FK_Проверки_Объекты] FOREIGN KEY ([КодОбъекта])
+        REFERENCES [Объекты]([КодОбъекта]),
+    CONSTRAINT [FK_Проверки_Инспекторы] FOREIGN KEY ([КодИнспектора])
+        REFERENCES [Инспекторы]([КодИнспектора])
+);
+GO
+
+CREATE TABLE [Нарушения] (
+    [КодНарушения]  INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [КодПроверки]   INT           NOT NULL,
+    [Описание]      NVARCHAR(255) NOT NULL,
+    [ПунктНПА]      NVARCHAR(100) NULL,
+    [СрокУстранения] DATE         NULL,
+    [Устранено]     BIT           NOT NULL DEFAULT 0,
+    CONSTRAINT [FK_Нарушения_Проверки] FOREIGN KEY ([КодПроверки])
+        REFERENCES [Проверки]([КодПроверки])
+);
+GO
+
+CREATE TABLE [Гидранты] (
+    [КодГидранта]    INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [Адрес]          NVARCHAR(200) NOT NULL,
+    [Тип]            NVARCHAR(30)  NOT NULL,
+    [Диаметр]        INT           NULL,
+    [ДатаПроверки]   DATE          NULL,
+    [Состояние]      NVARCHAR(30)  NOT NULL,
+    [КодЧасти]       INT           NULL,
+    CONSTRAINT [FK_Гидранты_Части] FOREIGN KEY ([КодЧасти])
+        REFERENCES [ПожарныеЧасти]([КодЧасти])
+);
+GO
+
+INSERT INTO [ПожарныеЧасти] ([Название], [Адрес], [Район], [Телефон], [ЧислоЛичного]) VALUES
+(N'ПСЧ №12', N'ул. Ленина, д. 1',       N'Центральный', N'101-12-12', 42),
+(N'ПСЧ №15', N'ул. Садовая, д. 25',     N'Советский',   N'101-15-15', 38),
+(N'ПСЧ №18', N'пр-т Мира, д. 40',       N'Октябрьский', N'101-18-18', 45),
+(N'ПСЧ №21', N'ул. Заводская, д. 7',    N'Заводской',   N'101-21-21', 36);
+
+INSERT INTO [Объекты] ([Наименование], [Адрес], [ТипОбъекта], [КатегорияРиска], [Площадь], [Этажность], [Ответственный], [КодЧасти]) VALUES
+(N'Школа №15',            N'ул. Ленина, д. 10',      N'школа',       N'Высокая', 4500, 3, N'Иванова М.П.',  1),
+(N'Городская больница №3', N'ул. Садовая, д. 12',    N'больница',    N'Высокая', 8200, 5, N'Петров С.И.',   2),
+(N'ТЦ «Мега»',            N'пр-т Мира, д. 40',       N'ТЦ',          N'Высокая', 15000, 4, N'Сидоров А.В.', 3),
+(N'Склад ГСМ',            N'ул. Заводская, д. 5',    N'склад',       N'Высокая', 3000, 1, N'Кузнецов П.П.', 4),
+(N'Жилой дом №7',         N'ул. Лесная, д. 7',       N'жилой дом',   N'Средняя', 2800, 9, N'Смирнова Е.А.', 1),
+(N'Детский сад №22',      N'ул. Школьная, д. 3',     N'детский сад', N'Средняя', 1800, 2, N'Орлова Т.Н.',   2),
+(N'Магазин «Продукты»',   N'ул. Победы, д. 18',      N'магазин',     N'Низкая',  500,  1, N'Васильев Д.О.', 3),
+(N'Офисный центр «Вектор»', N'ул. Советская, д. 21', N'офис',        N'Средняя', 6000, 7, N'Николаева О.В.', 4),
+(N'Котельная №2',         N'ул. Заводская, д. 9',    N'котельная',   N'Высокая', 900,  1, N'Морозов И.И.',  4),
+(N'Автостоянка «Юг»',     N'ул. Южная, д. 1',        N'стоянка',     N'Средняя', 3200, 0, NULL,             1);
+
+INSERT INTO [Инспекторы] ([Фамилия], [Имя], [Отчество], [Должность], [Телефон], [КодЧасти]) VALUES
+(N'Иванов',   N'Иван',    N'Иванович',  N'Инспектор ГПН', N'101-12-01', 1),
+(N'Петрова',  N'Анна',    N'Сергеевна', N'Инспектор ГПН', N'101-12-02', 1),
+(N'Сидоров',  N'Пётр',    N'Алексеевич', N'Старший инспектор', N'101-15-01', 2),
+(N'Кузнецова', N'Елена',  N'Владимировна', N'Инспектор ГПН', N'101-15-02', 2),
+(N'Смирнов',  N'Алексей', N'Николаевич', N'Инспектор ГПН', N'101-18-01', 3),
+(N'Орлова',   N'Татьяна', N'Николаевна', N'Старший инспектор', N'101-21-01', 4);
+
+INSERT INTO [Проверки] ([КодОбъекта], [КодИнспектора], [ДатаПроверки], [Статус], [Примечание]) VALUES
+(1, 1, '2026-01-15', N'Устранено',     N'Плановая проверка'),
+(2, 2, '2026-01-22', N'Не устранено',  N'Выявлены нарушения'),
+(3, 3, '2026-02-05', N'В работе',      N'Проверка по обращению'),
+(4, 4, '2026-02-18', N'Не устранено',  N'Повторная проверка'),
+(5, 5, '2026-03-02', N'Устранено',     N'Плановая проверка'),
+(6, 6, '2026-03-14', N'В работе',      N'Проверка после ремонта'),
+(7, 1, '2026-03-25', N'Устранено',     N'Плановая проверка'),
+(8, 2, '2026-04-06', N'Не устранено',  N'Выявлены нарушения'),
+(9, 3, '2026-04-19', N'В работе',      N'Проверка по обращению'),
+(10, 4, '2026-05-04', N'Устранено',    N'Плановая проверка'),
+(1, 5, '2026-05-20', N'Не устранено',  N'Повторная проверка'),
+(3, 6, '2026-06-08', N'В работе',      N'Плановая проверка');
+
+INSERT INTO [Нарушения] ([КодПроверки], [Описание], [ПунктНПА], [СрокУстранения], [Устранено]) VALUES
+(2, N'Загромождены эвакуационные выходы',        N'ППР РФ, п. 27', '2026-02-28', 0),
+(2, N'Неисправна автоматическая пожарная сигнализация', N'ППР РФ, п. 54', '2026-02-28', 0),
+(4, N'Отсутствует план эвакуации',                N'ППР РФ, п. 7',  '2026-03-15', 0),
+(4, N'Огнетушители не проверены',                 N'ППР РФ, п. 478', '2026-03-15', 0),
+(8, N'Двери эвакуационных выходов закрыты на замок', N'ППР РФ, п. 26', '2026-04-20', 0),
+(8, N'Отсутствует световой указатель «Выход»',     N'ППР РФ, п. 43', '2026-04-20', 0),
+(11, N'Повреждён пожарный гидрант',                N'ППР РФ, п. 55', '2026-06-01', 0),
+(11, N'Не проведена проверка сопротивления изоляции', N'ППР РФ, п. 35', '2026-06-01', 0);
+
+INSERT INTO [Гидранты] ([Адрес], [Тип], [Диаметр], [ДатаПроверки], [Состояние], [КодЧасти]) VALUES
+(N'ул. Ленина, д. 5',      N'подземный', 150, '2026-01-10', N'исправен',        1),
+(N'ул. Садовая, д. 20',    N'надземный', 150, '2026-02-12', N'требует ремонта', 2),
+(N'пр-т Мира, д. 35',      N'подземный', 200, '2026-03-05', N'исправен',        3),
+(N'ул. Заводская, д. 3',   N'надземный', 150, '2026-03-18', N'неисправен',      4),
+(N'ул. Лесная, д. 10',     N'подземный', 150, '2026-04-02', N'исправен',        1),
+(N'ул. Школьная, д. 1',    N'надземный', 100, '2026-04-15', N'исправен',        2),
+(N'ул. Победы, д. 15',     N'подземный', 150, '2026-05-06', N'требует ремонта', 3),
+(N'ул. Советская, д. 18',  N'надземный', 150, '2026-05-21', N'исправен',        4),
+(N'ул. Заводская, д. 11',  N'подземный', 200, '2026-06-03', N'неисправен',      4),
+(N'ул. Южная, д. 4',       N'подземный', 150, '2026-06-17', N'исправен',        1);
+GO
+
+SELECT N'ПожарныеЧасти' AS Таблица, COUNT(*) AS Строк FROM [ПожарныеЧасти]
+UNION ALL SELECT N'Объекты',      COUNT(*) FROM [Объекты]
+UNION ALL SELECT N'Инспекторы',   COUNT(*) FROM [Инспекторы]
+UNION ALL SELECT N'Проверки',     COUNT(*) FROM [Проверки]
+UNION ALL SELECT N'Нарушения',    COUNT(*) FROM [Нарушения]
+UNION ALL SELECT N'Гидранты',     COUNT(*) FROM [Гидранты];
+GO</code></pre>
+                        </div>
+
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>Скрипт можно запускать повторно: он удаляет старые таблицы и создаёт их заново. Если вы уже добавляли свои данные — они будут потеряны. Сохраняйте собственные изменения отдельно.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="practice">
+                        <h2>Практическая работа</h2>
+                        <p><strong>Цель работы:</strong> отработать навыки поиска и фильтрации данных в MS SQL Server на учебной базе «ПожарнаяОхрана».</p>
+                        <p><strong>Что нужно сделать.</strong> Сначала выполните скрипт из раздела «Скрипт базы данных», затем — серию запросов <code>SELECT</code> с различными условиями <code>WHERE</code>.</p>
+                    </section>
+
+                    <section class="lsec" id="task">
+                        <h2>Задание</h2>
+                        <p>Используйте базу данных <code>ПожарнаяОхрана</code>, созданную скриптом выше.</p>
+                        <ol>
+                            <li>Выведите все объекты с категорией риска «Высокая».</li>
+                            <li>Выведите все проверки, проведённые после 1 января 2026 года.</li>
+                            <li>Выведите все объекты, в названии которых встречается слово «школа».</li>
+                            <li>Выведите все объекты, адрес которых содержит «ул. Ленина».</li>
+                            <li>Выведите все проверки, у которых статус не равен «Устранено».</li>
+                            <li>Выведите все объекты с категорией риска «Высокая» или «Средняя».</li>
+                            <li>Выведите все проверки за период с 1 января по 31 марта 2026 года.</li>
+                            <li>Выведите все объекты, у которых не указан ответственный (<code>IS NULL</code>).</li>
+                            <li>Выведите все проверки, инспектор которых начинается на «Иванов» (используйте связь таблиц «Проверки» и «Инспекторы»).</li>
+                            <li>Выведите все объекты с категорией риска «Высокая» или «Средняя», у которых есть проверка со статусом «Не устранено».</li>
+                        </ol>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>№</th>
+                                        <th>Запрос</th>
+                                        <th>Результат (кратко)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td><code>SELECT * FROM Объекты WHERE КатегорияРиска = N'Высокая';</code></td><td></td></tr>
+                                    <tr><td>2</td><td><code>SELECT * FROM Проверки WHERE ДатаПроверки &gt; '2026-01-01';</code></td><td></td></tr>
+                                    <tr><td>3</td><td><code>SELECT * FROM Объекты WHERE Наименование LIKE N'%школа%';</code></td><td></td></tr>
+                                    <tr><td>4</td><td><code>SELECT * FROM Объекты WHERE Адрес LIKE N'%ул. Ленина%';</code></td><td></td></tr>
+                                    <tr><td>5</td><td><code>SELECT * FROM Проверки WHERE Статус &lt;&gt; N'Устранено';</code></td><td></td></tr>
+                                    <tr><td>6</td><td><code>SELECT * FROM Объекты WHERE КатегорияРиска IN (N'Высокая', N'Средняя');</code></td><td></td></tr>
+                                    <tr><td>7</td><td><code>SELECT * FROM Проверки WHERE ДатаПроверки BETWEEN '2026-01-01' AND '2026-03-31';</code></td><td></td></tr>
+                                    <tr><td>8</td><td><code>SELECT * FROM Объекты WHERE Ответственный IS NULL;</code></td><td></td></tr>
+                                    <tr><td>9</td><td><code>SELECT п.* FROM Проверки п JOIN Инспекторы и ON п.КодИнспектора = и.КодИнспектора WHERE и.Фамилия LIKE N'Иванов%';</code></td><td></td></tr>
+                                    <tr><td>10</td><td><code>SELECT о.* FROM Объекты о JOIN Проверки п ON о.КодОбъекта = п.КодОбъекта WHERE о.КатегорияРиска IN (N'Высокая', N'Средняя') AND п.Статус = N'Не устранено';</code></td><td></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="warn-box">
+                            <h6>Важно</h6>
+                            <p>В графе «Результат» запишите, сколько строк вернул запрос и какие значения попали в выборку. Если запрос вернул 0 строк — проверьте, есть ли в таблице подходящие данные.</p>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="criteria">
+                        <h2>Критерии оценки</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Оценка</th>
+                                        <th>Критерии</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td><strong>5</strong></td><td>Все 10 запросов выполнены, результаты зафиксированы, условия <code>WHERE</code> составлены корректно.</td></tr>
+                                    <tr><td><strong>4</strong></td><td>Выполнено 8–9 запросов, есть 1–2 незначительные ошибки в условиях.</td></tr>
+                                    <tr><td><strong>3</strong></td><td>Выполнено 6–7 запросов, условия <code>WHERE</code> составлены с ошибками, но логика понятна.</td></tr>
+                                    <tr><td><strong>2</strong></td><td>Выполнено менее 6 запросов или запросы не работают.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="lsec" id="questions">
+                        <h2>Вопросы для самопроверки</h2>
+                        <ul>
+                            <li>Зачем нужен оператор <code>WHERE</code>?</li>
+                            <li>Чем <code>AND</code> отличается от <code>OR</code>?</li>
+                            <li>Что делает оператор <code>LIKE</code> и какие символы в нём используются?</li>
+                            <li>Чем <code>BETWEEN</code> отличается от <code>IN</code>?</li>
+                            <li>Как проверить, что значение в поле отсутствует?</li>
+                            <li>Почему строковые значения заключаются в одинарные кавычки?</li>
+                        </ul>
+                    </section>
+
+                    <section class="lsec" id="hw">
+                        <h2>Домашнее задание</h2>
+                        <p>Составьте 5 собственных запросов с <code>WHERE</code> к таблицам «Объекты», «Проверки» или «Инспекторы»: с <code>LIKE</code>, <code>BETWEEN</code>, <code>IN</code>, <code>AND</code>/<code>OR</code>, <code>IS NULL</code>. Запишите запросы и ожидаемый результат.</p>
+                    </section>
+
+                </article>
+            </div>
+
+            <div class="lesson-nav">
+                <a href="pz-56.html" class="nav-btn prev">
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                    <span class="nav-label">ПЗ №56. Проведение определения структуры и типа данных</span>
+                </a>
+                <a href="pz-58.html" class="nav-btn next">
+                    <span class="nav-label">ПЗ №58. Отработка навыков сортировки информации в СУБД «Access»</span>
+                    <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../../../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../../../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="../../glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="../../about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="../../teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../../../js/script.js"></script>
+    <script src="../../../js/copy.js"></script>
+</body>
+</html>
