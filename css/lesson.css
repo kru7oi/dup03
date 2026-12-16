@@ -585,3 +585,92 @@
     overflow-wrap: break-word;
     word-break: break-word;
 }
+
+/* ---------- Кнопка копирования кода ---------- */
+.code-block {
+    position: relative;
+    margin: 16px 0;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-md);
+    background: var(--surface-soft);
+    overflow: hidden;
+}
+
+.code-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--panel-border);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-dim);
+}
+
+.code-block pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Menlo', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.code-block pre code {
+    font-family: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+    white-space: pre;
+}
+
+.copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
+    color: var(--text-dim);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.copy-btn:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.copy-btn:active {
+    transform: scale(0.97);
+}
+
+.copy-btn.is-copied {
+    background: rgba(106, 138, 74, 0.15);
+    color: #4f6b32;
+    border-color: rgba(106, 138, 74, 0.4);
+}
+
+[data-theme="dark"] .copy-btn.is-copied {
+    background: rgba(138, 168, 106, 0.2);
+    color: #c0d494;
+    border-color: rgba(138, 168, 106, 0.4);
+}
+
+@media (max-width: 720px) {
+    .code-block pre { font-size: 12.5px; padding: 12px; }
+    .code-hdr { padding: 6px 12px; font-size: 12px; }
+}
