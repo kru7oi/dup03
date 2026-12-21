@@ -1,11 +1,8 @@
 /* =====================================================
    ДУП.03 · Логика итогового теста
-   - 35 случайных вопросов из банка (QUESTIONS)
-   - Перемешивание вопросов и вариантов
-   - 3 попытки (localStorage)
-   - Возврат к вопросам и изменение ответа
-   - Таймер, прогресс
-   - Генерация JSON для преподавателя
+   Исправлено: в JSON сохраняется порядок вариантов,
+   чтобы преподавательская страница могла восстановить
+   правильный ответ после перемешивания.
    ===================================================== */
 document.addEventListener('DOMContentLoaded', () => {
     if (typeof QUESTIONS === 'undefined' || !Array.isArray(QUESTIONS)) {
@@ -52,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         student: '',
         group: '',
         attempt: 1,
-        questions: [],   // массив { id, topic, question, options, correct, selected }
+        questions: [],   // { id, topic, question, options: [тексты в показанном порядке], optionOrder: [индексы исходных], correctShown: индекс правильного в показанном порядке, selected: индекс в показанном порядке }
         current: 0,
         startedAt: null,
         finishedAt: null,
@@ -71,7 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function saveStorage(data) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     }
-
     function getAttemptsUsed() {
         const data = loadStorage();
         return data.attempts || 0;
@@ -97,18 +93,26 @@ document.addEventListener('DOMContentLoaded', () => {
     function pickQuestions() {
         const shuffled = shuffle(QUESTIONS);
         const selected = shuffled.slice(0, TOTAL_QUESTIONS);
-        // Перемешиваем варианты внутри каждого вопроса и запоминаем правильный
+
         return selected.map(q => {
-            const indexed = q.options.map((text, idx) => ({ text, idx }));
-            const mixed = shuffle(indexed);
-            const correctPos = mixed.findIndex(o => o.idx === q.correct);
+            // Исходные индексы вариантов: [0, 1, 2, 3]
+            const originalIndices = q.options.map((_, idx) => idx);
+            // Перемешиваем индексы
+            const mixedIndices = shuffle(originalIndices);
+
+            // Тексты в показанном порядке
+            const shownOptions = mixedIndices.map(idx => q.options[idx]);
+            // Где в показанном порядке находится правильный вариант
+            const correctShown = mixedIndices.indexOf(q.correct);
+
             return {
                 id: q.id,
                 topic: q.topic,
                 question: q.question,
-                options: mixed.map(o => o.text),
-                correct: correctPos,
-                selected: null
+                options: shownOptions,       // тексты в показанном порядке
+                optionOrder: mixedIndices,   // порядок исходных индексов
+                correctShown: correctShown,  // индекс правильного в показанном порядке
+                selected: null               // индекс выбранного в показанном порядке
             };
         });
     }
@@ -169,7 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const answered = state.questions.filter(q => q.selected !== null).length;
         answeredCount.textContent = answered;
         progressFill.style.width = ((state.current + 1) / state.questions.length * 100) + '%';
-
         finishBtn.disabled = answered < state.questions.length;
     }
 
@@ -241,7 +244,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Сохраняем ФИО и группу
         localStorage.setItem('dup03_student_name', name);
         localStorage.setItem('dup03_student_group', group);
 
@@ -265,7 +267,6 @@ document.addEventListener('DOMContentLoaded', () => {
         state.finishedAt = new Date();
         state.elapsed = Math.floor((Date.now() - state.startedAt) / 1000);
 
-        // Заполняем финальный экран
         finishStudent.textContent = state.student;
         finishGroup.textContent = state.group;
         finishDate.textContent = state.finishedAt.toLocaleString('ru-RU');
@@ -289,7 +290,8 @@ document.addEventListener('DOMContentLoaded', () => {
             elapsedSeconds: state.elapsed,
             answers: state.questions.map(q => ({
                 id: q.id,
-                selected: q.selected
+                selected: q.selected,          // индекс в показанном порядке
+                options: q.optionOrder         // порядок исходных индексов
             }))
         };
     }
