@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>Проверка теста · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/lesson.css">
+    <link rel="stylesheet" href="../css/test.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../index.html" class="back-btn" aria-label="Назад на рабочий стол">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-file-search-line title-icon"></i>
+            <span class="title-path">
+                <a href="../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Проверка теста</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <div class="section-hero">
+                <div class="section-hero-icon" style="--tile:#8a9a5b">
+                    <i class="ri-file-search-line"></i>
+                </div>
+                <div class="section-hero-body">
+                    <h1>Проверка итогового теста</h1>
+                    <div class="section-hero-meta">
+                        <span>Загрузите JSON-файл студента</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="lsec">
+                <h2>Загрузка файла</h2>
+                <p>Выберите JSON-файл, который студент скачал после теста. Файл проверяется локально в браузере — никуда не отправляется.</p>
+
+                <div class="test-upload">
+                    <label class="test-upload-area" id="dropZone">
+                        <input type="file" id="fileInput" accept=".json,application/json" hidden>
+                        <i class="ri-upload-cloud-2-line"></i>
+                        <span>Нажмите или перетащите JSON-файл сюда</span>
+                    </label>
+                </div>
+
+                <div class="test-result" id="resultBlock" hidden>
+                    <div class="test-result-header" id="resultHeader"></div>
+                    <div class="test-result-score" id="resultScore"></div>
+                    <div class="test-result-details" id="resultDetails"></div>
+                </div>
+            </section>
+
+            <section class="lsec" id="reviewBlock" hidden>
+                <h2>Разбор ответов</h2>
+                <div id="reviewList"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/questions.js"></script>
+    <script src="../js/test-check.js"></script>
+</body>
+</html>
