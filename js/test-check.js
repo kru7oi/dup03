@@ -1,6 +1,6 @@
 /* =====================================================
    ДУП.03 · Проверка итогового теста
-   Исправлено: учитывает перемешивание вариантов.
+   Учитывает перемешивание вариантов.
    Правильный ответ в показанном порядке вычисляется как
    options.indexOf(банк.correct), где options — порядок
    исходных индексов из JSON.
@@ -76,15 +76,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const q = QUESTIONS_MAP[ans.id];
             if (!q) return;
 
-            // Порядок исходных индексов, в котором показывались варианты
             const optionOrder = Array.isArray(ans.options)
                 ? ans.options
-                : q.options.map((_, i) => i); // на случай старого JSON без options
+                : q.options.map((_, i) => i);
 
-            // Правильный вариант в показанном порядке
             const correctShown = optionOrder.indexOf(q.correct);
-
-            // Показанные тексты вариантов (для разбора)
             const shownOptions = optionOrder.map(idx => q.options[idx]);
 
             const isCorrect = ans.selected === correctShown;
@@ -93,9 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
             review.push({
                 id: ans.id,
                 question: q.question,
-                options: shownOptions,      // тексты в показанном порядке
-                correct: correctShown,      // индекс правильного в показанном порядке
-                selected: ans.selected,     // индекс выбранного в показанном порядке
+                options: shownOptions,
+                correct: correctShown,
+                selected: ans.selected,
                 isCorrect
             });
         });
@@ -124,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="test-result-meta">
                 <span><i class="ri-calendar-line"></i> ${data.date ? new Date(data.date).toLocaleString('ru-RU') : '—'}</span>
-                <span><i class="ri-repeat-line"></i> Попытка ${data.attempt || '—'}</span>
+                <span><i class="ri-repeat-line"></i> Попытка №${data.attempt || '—'}</span>
                 <span><i class="ri-time-line"></i> ${formatTime(data.elapsedSeconds)}</span>
             </div>
         `;
