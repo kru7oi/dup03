@@ -1,7 +1,9 @@
 /* =====================================================
    ДУП.03 · Проверка итогового теста
-   Загружает JSON студента, сверяет с банком QUESTIONS,
-   показывает результат и разбор.
+   Исправлено: учитывает перемешивание вариантов.
+   Правильный ответ в показанном порядке вычисляется как
+   options.indexOf(банк.correct), где options — порядок
+   исходных индексов из JSON.
    ===================================================== */
 document.addEventListener('DOMContentLoaded', () => {
     if (typeof QUESTIONS === 'undefined' || !Array.isArray(QUESTIONS)) {
@@ -74,15 +76,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const q = QUESTIONS_MAP[ans.id];
             if (!q) return;
 
-            const isCorrect = ans.selected === q.correct;
+            // Порядок исходных индексов, в котором показывались варианты
+            const optionOrder = Array.isArray(ans.options)
+                ? ans.options
+                : q.options.map((_, i) => i); // на случай старого JSON без options
+
+            // Правильный вариант в показанном порядке
+            const correctShown = optionOrder.indexOf(q.correct);
+
+            // Показанные тексты вариантов (для разбора)
+            const shownOptions = optionOrder.map(idx => q.options[idx]);
+
+            const isCorrect = ans.selected === correctShown;
             if (isCorrect) correctCount++;
 
             review.push({
                 id: ans.id,
                 question: q.question,
-                options: q.options,
-                correct: q.correct,
-                selected: ans.selected,
+                options: shownOptions,      // тексты в показанном порядке
+                correct: correctShown,      // индекс правильного в показанном порядке
+                selected: ans.selected,     // индекс выбранного в показанном порядке
                 isCorrect
             });
         });
