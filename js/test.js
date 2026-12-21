@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         elapsed: 0
     };
 
-    /* ---------- localStorage (только счётчик попыток, без ограничений) ---------- */
+    /* ---------- localStorage (счётчик попыток, без ограничений) ---------- */
     function loadStorage() {
         try {
             return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
