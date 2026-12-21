@@ -355,8 +355,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ---------- Скачивание JSON ---------- */
-    function buildResultJSON() {
+        function buildResultJSON() {
         return {
+            version: 3,
             student: state.student,
             group: state.group,
             date: state.finishedAt.toISOString(),
