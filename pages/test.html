@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#efe9df">
+    <title>Итоговое тестирование · ДУП.03</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/lesson.css">
+    <link rel="stylesheet" href="../css/test.css">
+</head>
+<body class="section-page">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="section-window">
+        <header class="window-titlebar">
+            <a href="../index.html" class="back-btn" aria-label="Назад на рабочий стол">
+                <i class="ri-arrow-left-line"></i>
+            </a>
+            <i class="ri-questionnaire-line title-icon"></i>
+            <span class="title-path">
+                <a href="../index.html">Семестр 1</a>
+                <i class="ri-arrow-right-s-line"></i>
+                <span>Итоговое тестирование</span>
+            </span>
+        </header>
+
+        <main class="section-content">
+
+            <!-- Экран 1: старт -->
+            <div class="test-screen" id="testStart">
+                <div class="section-hero">
+                    <div class="section-hero-icon" style="--tile:#8a9a5b">
+                        <i class="ri-questionnaire-line"></i>
+                    </div>
+                    <div class="section-hero-body">
+                        <h1>Итоговое тестирование</h1>
+                        <div class="section-hero-meta">
+                            <span>150 вопросов в банке</span>
+                            <span>35 вопросов в попытке</span>
+                            <span>3 попытки</span>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="lsec">
+                    <h2>Перед началом</h2>
+                    <p>Тест содержит 35 случайных вопросов по разделам 1–3. Вопросы и варианты ответов перемешиваются. Время теста не ограничено, но фиксируется. Можно возвращаться к предыдущим вопросам и менять ответ.</p>
+                    <div class="info-box">
+                        <h6>Условия</h6>
+                        <ul>
+                            <li>Всего 3 попытки. После третьей тест станет недоступен.</li>
+                            <li>Результат не показывается. В конце вы скачаете JSON-файл и отправите преподавателю.</li>
+                            <li>ФИО и группа сохраняются в браузере — при следующих попытках вводить не нужно.</li>
+                        </ul>
+                    </div>
+
+                    <div class="test-form">
+                        <label class="test-field">
+                            <span>ФИО</span>
+                            <input type="text" id="studentName" placeholder="Иванов Иван Иванович" autocomplete="name">
+                        </label>
+                        <label class="test-field">
+                            <span>Группа</span>
+                            <input type="text" id="studentGroup" placeholder="ПБ-21" autocomplete="off">
+                        </label>
+                    </div>
+
+                    <div class="test-attempts" id="attemptsInfo"></div>
+
+                    <div class="test-actions">
+                        <button type="button" class="game-btn game-btn--primary" id="startTestBtn">
+                            <i class="ri-play-fill"></i> Начать тест
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Экран 2: прохождение -->
+            <div class="test-screen" id="testPlay" hidden>
+                <div class="test-topbar">
+                    <div class="test-progress-info">
+                        <span class="test-progress-label">Вопрос <strong id="questionNumber">1</strong> из <strong>35</strong></span>
+                        <span class="test-progress-answered">Отвечено: <strong id="answeredCount">0</strong> из 35</span>
+                    </div>
+                    <div class="test-timer">
+                        <i class="ri-time-line"></i>
+                        <span id="testTimer">00:00</span>
+                    </div>
+                </div>
+
+                <div class="test-progress-bar">
+                    <div class="test-progress-fill" id="progressFill"></div>
+                </div>
+
+                <section class="lsec test-question-card">
+                    <div class="test-question-topic" id="questionTopic"></div>
+                    <h2 class="test-question-text" id="questionText"></h2>
+                    <div class="test-options" id="optionsList"></div>
+                </section>
+
+                <div class="test-nav">
+                    <button type="button" class="nav-btn prev" id="prevBtn">
+                        <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-left-line"></i></span>
+                        <span class="nav-label">Назад</span>
+                    </button>
+                    <button type="button" class="nav-btn next" id="nextBtn">
+                        <span class="nav-label">Вперёд</span>
+                        <span class="nav-arrow" aria-hidden="true"><i class="ri-arrow-right-line"></i></span>
+                    </button>
+                </div>
+
+                <div class="test-jump" id="jumpList"></div>
+
+                <div class="test-actions">
+                    <button type="button" class="game-btn game-btn--primary" id="finishTestBtn" disabled>
+                        <i class="ri-check-double-line"></i> Завершить тест
+                    </button>
+                </div>
+            </div>
+
+            <!-- Экран 3: финиш -->
+            <div class="test-screen" id="testFinish" hidden>
+                <div class="section-hero">
+                    <div class="section-hero-icon" style="--tile:#8a9a5b">
+                        <i class="ri-file-download-line"></i>
+                    </div>
+                    <div class="section-hero-body">
+                        <h1>Тест завершён</h1>
+                        <div class="section-hero-meta">
+                            <span id="finishStudent"></span>
+                            <span id="finishGroup"></span>
+                            <span id="finishDate"></span>
+                            <span id="finishAttempt"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="lsec">
+                    <h2>Что дальше</h2>
+                    <p>Результат не показывается. Скачайте JSON-файл и отправьте его преподавателю. Файл содержит ваши ответы и данные о попытке.</p>
+                    <div class="info-box">
+                        <h6>Имя файла</h6>
+                        <p>Файл будет сохранён как <code id="fileNamePreview">test-result.json</code>. Не переименовывайте его — преподаватель увидит ваши ФИО и группу внутри файла.</p>
+                    </div>
+                    <div class="test-actions">
+                        <button type="button" class="game-btn game-btn--primary" id="downloadJsonBtn">
+                            <i class="ri-download-2-line"></i> Скачать JSON
+                        </button>
+                        <a href="../index.html" class="game-btn game-btn--ghost">
+                            <i class="ri-home-5-line"></i> На рабочий стол
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="taskbar" aria-label="Панель задач">
+        <div class="taskbar-left"></div>
+        <div class="taskbar-center">
+            <a href="../index.html" class="tb-btn tb-start" aria-label="Рабочий стол"><i class="ri-fire-fill"></i></a>
+            <span class="tb-divider" aria-hidden="true"></span>
+            <a href="../index.html" class="tb-btn" title="Рабочий стол" aria-label="Рабочий стол"><i class="ri-home-5-line"></i></a>
+            <a href="glossary.html" class="tb-btn" title="Глоссарий" aria-label="Глоссарий"><i class="ri-book-2-line"></i></a>
+            <a href="about.html" class="tb-btn" title="О курсе" aria-label="О курсе"><i class="ri-information-line"></i></a>
+            <a href="teacher.html" class="tb-btn" title="Преподаватель" aria-label="Преподаватель"><i class="ri-user-star-line"></i></a>
+        </div>
+        <div class="taskbar-right">
+            <button class="tb-btn" id="themeToggle" aria-label="Переключить тему"><i class="ri-moon-line"></i></button>
+            <span class="tb-clock" id="clock" aria-label="Текущее время">--:--</span>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/questions.js"></script>
+    <script src="../js/test.js"></script>
+</body>
+</html>
