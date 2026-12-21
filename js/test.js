@@ -89,12 +89,47 @@ document.addEventListener('DOMContentLoaded', () => {
         return a;
     }
 
-    /* ---------- Выборка 35 вопросов ---------- */
+        /* ---------- Выборка 35 вопросов ----------
+       Правила:
+       1. Минимум один вопрос из каждой темы (1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, общее).
+       2. Вопросы из одной темы не идут подряд.
+       3. Остальные вопросы добираются случайно из оставшихся.
+    */
     function pickQuestions() {
-        const shuffled = shuffle(QUESTIONS);
-        const selected = shuffled.slice(0, TOTAL_QUESTIONS);
+        // Группируем вопросы по темам
+        const byTopic = {};
+        QUESTIONS.forEach(q => {
+            if (!byTopic[q.topic]) byTopic[q.topic] = [];
+            byTopic[q.topic].push(q);
+        });
 
-        return selected.map(q => {
+        // Список тем, которые есть в банке
+        const topics = Object.keys(byTopic);
+
+        // Обязательный минимум: по одному случайному вопросу из каждой темы
+        const selected = [];
+        const usedIds = new Set();
+
+        topics.forEach(topic => {
+            const pool = byTopic[topic];
+            const q = pool[Math.floor(Math.random() * pool.length)];
+            selected.push(q);
+            usedIds.add(q.id);
+        });
+
+        // Добираем остальные вопросы до TOTAL_QUESTIONS
+        // из всех вопросов, которые ещё не выбраны
+        const rest = shuffle(QUESTIONS.filter(q => !usedIds.has(q.id)));
+        while (selected.length < TOTAL_QUESTIONS && rest.length > 0) {
+            selected.push(rest.shift());
+        }
+
+        // Перемешиваем выборку так, чтобы вопросы из одной темы
+        // не шли подряд
+        const mixed = shuffleAvoidAdjacentTopics(selected);
+
+        // Перемешиваем варианты внутри каждого вопроса
+        return mixed.map(q => {
             const originalIndices = q.options.map((_, idx) => idx);
             const mixedIndices = shuffle(originalIndices);
             const shownOptions = mixedIndices.map(idx => q.options[idx]);
@@ -110,6 +145,59 @@ document.addEventListener('DOMContentLoaded', () => {
                 selected: null
             };
         });
+    }
+
+    /* ---------- Перемешивание с запретом соседних тем ----------
+       Алгоритм: случайно перемешиваем, затем проверяем,
+       нет ли двух соседних вопросов из одной темы.
+       Если есть — меняем местами один из них со случайным
+       вопросом из другой темы. Повторяем несколько раз.
+    */
+    function shuffleAvoidAdjacentTopics(arr) {
+        // Сначала случайно перемешиваем
+        let result = shuffle(arr);
+
+        // Максимум попыток — чтобы не зациклиться
+        const MAX_ATTEMPTS = 200;
+        let attempts = 0;
+
+        while (attempts < MAX_ATTEMPTS) {
+            // Ищем пару соседних вопросов из одной темы
+            let badIndex = -1;
+            for (let i = 0; i < result.length - 1; i++) {
+                if (result[i].topic === result[i + 1].topic) {
+                    badIndex = i;
+                    break;
+                }
+            }
+
+            // Если таких пар нет — готово
+            if (badIndex === -1) break;
+
+            // Ищем вопрос из другой темы, который можно поставить
+            // на место badIndex или badIndex + 1
+            const badTopic = result[badIndex].topic;
+
+            // Собираем индексы вопросов из других тем
+            const candidates = [];
+            for (let i = 0; i < result.length; i++) {
+                if (i === badIndex || i === badIndex + 1) continue;
+                if (result[i].topic !== badTopic) {
+                    candidates.push(i);
+                }
+            }
+
+            if (candidates.length === 0) break;
+
+            // Меняем местами один из «плохих» с случайным «хорошим»
+            const swapWith = candidates[Math.floor(Math.random() * candidates.length)];
+            const swapFrom = Math.random() < 0.5 ? badIndex : badIndex + 1;
+            [result[swapFrom], result[swapWith]] = [result[swapWith], result[swapFrom]];
+
+            attempts++;
+        }
+
+        return result;
     }
 
     /* ---------- Таймер ---------- */
