@@ -63,10 +63,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ---------- Проверка ---------- */
-    function checkResult(data) {
+       function checkResult(data) {
         if (!data || !Array.isArray(data.answers)) {
             alert('Некорректный формат файла');
             return;
+        }
+
+        if (data.version !== 3) {
+            alert('JSON создан старой версией теста (без поля version). Попросите студента пройти тест заново после обновления страницы (Ctrl+Shift+R).');
+            return;
+        }
+
+        for (const ans of data.answers) {
+            if (!Array.isArray(ans.options) || ans.options.length !== 4) {
+                alert('В JSON отсутствует поле options. Это старая версия теста. Студент должен пройти тест заново.');
+                return;
+            }
         }
 
         let correctCount = 0;
