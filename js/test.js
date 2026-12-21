@@ -1,6 +1,7 @@
 /* =====================================================
    ДУП.03 · Логика итогового теста
-   Исправлено: в JSON сохраняется порядок вариантов,
+   Без ограничения попыток.
+   В JSON сохраняется порядок вариантов (options),
    чтобы преподавательская страница могла восстановить
    правильный ответ после перемешивания.
    ===================================================== */
@@ -11,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const TOTAL_QUESTIONS = 35;
-    const MAX_ATTEMPTS = 3;
     const STORAGE_KEY = 'dup03_test_state';
 
     /* ---------- DOM ---------- */
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         student: '',
         group: '',
         attempt: 1,
-        questions: [],   // { id, topic, question, options: [тексты в показанном порядке], optionOrder: [индексы исходных], correctShown: индекс правильного в показанном порядке, selected: индекс в показанном порядке }
+        questions: [],
         current: 0,
         startedAt: null,
         finishedAt: null,
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         elapsed: 0
     };
 
-    /* ---------- localStorage ---------- */
+    /* ---------- localStorage (только счётчик попыток, без ограничений) ---------- */
     function loadStorage() {
         try {
             return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
@@ -95,24 +95,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const selected = shuffled.slice(0, TOTAL_QUESTIONS);
 
         return selected.map(q => {
-            // Исходные индексы вариантов: [0, 1, 2, 3]
             const originalIndices = q.options.map((_, idx) => idx);
-            // Перемешиваем индексы
             const mixedIndices = shuffle(originalIndices);
-
-            // Тексты в показанном порядке
             const shownOptions = mixedIndices.map(idx => q.options[idx]);
-            // Где в показанном порядке находится правильный вариант
             const correctShown = mixedIndices.indexOf(q.correct);
 
             return {
                 id: q.id,
                 topic: q.topic,
                 question: q.question,
-                options: shownOptions,       // тексты в показанном порядке
-                optionOrder: mixedIndices,   // порядок исходных индексов
-                correctShown: correctShown,  // индекс правильного в показанном порядке
-                selected: null               // индекс выбранного в показанном порядке
+                options: shownOptions,
+                optionOrder: mixedIndices,
+                correctShown: correctShown,
+                selected: null
             };
         });
     }
@@ -220,14 +215,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderAttemptsInfo() {
         const used = getAttemptsUsed();
-        const left = MAX_ATTEMPTS - used;
-        if (left <= 0) {
-            attemptsInfo.innerHTML = `<div class="warn-box"><strong>Попытки исчерпаны.</strong> Вы использовали все ${MAX_ATTEMPTS} попытки. Тест больше недоступен.</div>`;
-            startBtn.disabled = true;
+        if (used === 0) {
+            attemptsInfo.innerHTML = `<div class="info-box"><strong>Попыток пока не было.</strong> Это ваша первая попытка.</div>`;
         } else {
-            attemptsInfo.innerHTML = `<div class="info-box"><strong>Осталось попыток:</strong> ${left} из ${MAX_ATTEMPTS}.</div>`;
-            startBtn.disabled = false;
+            attemptsInfo.innerHTML = `<div class="info-box"><strong>Предыдущих попыток:</strong> ${used}. Ограничения на количество попыток нет.</div>`;
         }
+        startBtn.disabled = false;
     }
 
     startBtn.addEventListener('click', () => {
@@ -235,12 +228,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const group = studentGroup.value.trim();
         if (!name || !group) {
             alert('Введите ФИО и группу');
-            return;
-        }
-
-        const used = getAttemptsUsed();
-        if (used >= MAX_ATTEMPTS) {
-            alert('Попытки исчерпаны');
             return;
         }
 
@@ -270,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
         finishStudent.textContent = state.student;
         finishGroup.textContent = state.group;
         finishDate.textContent = state.finishedAt.toLocaleString('ru-RU');
-        finishAttempt.textContent = `Попытка ${state.attempt} из ${MAX_ATTEMPTS}`;
+        finishAttempt.textContent = `Попытка №${state.attempt}`;
 
         const safeName = state.student.replace(/\s+/g, '_').replace(/[^a-zA-Zа-яА-Я0-9_\-]/g, '');
         const fileName = `test-${safeName}-${state.group}-попытка${state.attempt}.json`;
@@ -290,8 +277,8 @@ document.addEventListener('DOMContentLoaded', () => {
             elapsedSeconds: state.elapsed,
             answers: state.questions.map(q => ({
                 id: q.id,
-                selected: q.selected,          // индекс в показанном порядке
-                options: q.optionOrder         // порядок исходных индексов
+                selected: q.selected,
+                options: q.optionOrder
             }))
         };
     }
